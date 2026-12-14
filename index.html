@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jornada pela Bíblia</title>
+<meta name="description" content="A história da Bíblia do Gênesis ao Apocalipse em 34 paradas, com perguntas. Gratuito.">
+<meta name="theme-color" content="#3f5a2b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jornada Bíblia">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{-webkit-text-size-adjust:100%}button{-webkit-tap-highlight-color:transparent}
+.install{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;font:500 16px/1.35 "Alegreya Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:560px;margin:0 auto}
+.install>span:first-child{flex:1 1 auto;min-width:0}.install>span:last-child{flex:0 0 auto}
+body.has-install{padding-bottom:110px}
+.install button{font:700 16px "Alegreya Sans",sans-serif;border:0;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--gold);color:#1b1d17;white-space:nowrap}
+.install .x{background:transparent;color:var(--bg);padding:10px 8px}</style>
+</head>
+<body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, reverente e acolhedor
+   IDEA um caminho de peregrinação em dois trechos: Antigo e Novo Testamento
+   PICTURE o caminho do testamento escolhido, com as paradas lidas preenchidas
+   COLOUR branco, tinta escura, oliva (AT), lápis (NT), dourado para a parada atual
+   TYPE Alegreya 800 + Alegreya Sans
+   LAYOUT título e progresso, dois botões grandes de testamento, caminho, cartão da história com pergunta ao lado; no celular empilhado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12160f);--ink:light-dark(#1b1d17,#eef0e6);--soft:light-dark(#5c6153,#aeb3a3);--line:light-dark(#dfe2d6,#2d3427);--panel:light-dark(#f4f6ef,#1a2016);--at:light-dark(#3f5a2b,#9bbb6e);--nt:light-dark(#2449a8,#8fa9ff);--gold:light-dark(#b07d12,#e3b14a);--ok:light-dark(#2f7a3a,#7fd08c);--bad:light-dark(#b23a2a,#ff8a78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+h1{font:800 clamp(34px,5vw,50px)/1.05 Alegreya,Georgia,serif;letter-spacing:-.02em;margin:0}
+header p{margin:8px 0 0;color:var(--soft);max-width:560px}
+.prog{display:flex;align-items:center;gap:14px}
+.prog b{font:800 44px/1 Alegreya,serif;white-space:nowrap}
+.prog small{display:block;color:var(--soft);font-size:15px;line-height:1.3}
+.bar{height:8px;width:180px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.road{padding-top:8px}
+.fig{position:relative;min-height:200px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:"Alegreya Sans",sans-serif}
+.stop{cursor:pointer}
+.stop:focus{outline:none}
+.stop:focus-visible circle.o{stroke:var(--gold);stroke-width:4}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--soft);font-size:15px;margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.story{background:var(--panel);border-top:1px solid var(--line)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.era{font-weight:700;color:var(--c);font-size:16px;margin:0}
+h2{font:800 clamp(30px,4vw,42px)/1.08 Alegreya,serif;letter-spacing:-.02em;margin:4px 0 14px}
+.text p{margin:0 0 14px;max-width:62ch}
+.refs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.refs li{border:1px solid var(--c);color:var(--c);border-radius:20px;padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.note{color:var(--soft);font-size:15px;margin-top:10px}
+.quiz{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;align-self:start}
+.quiz h3{font:700 22px/1.2 Alegreya,serif;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;font:500 17px/1.3 "Alegreya Sans",sans-serif;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;min-height:48px;cursor:pointer}
+.opt:hover{border-color:var(--c)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.fb{min-height:1.5em;margin:4px 0 12px;font-weight:500}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:700 16px "Alegreya Sans",sans-serif;border-radius:10px;padding:12px 18px;min-height:46px;cursor:pointer;border:1.5px solid var(--c);background:var(--c);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+footer{color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.reset{background:none;border:0;color:var(--soft);text-decoration:underline;font:inherit;cursor:pointer;padding:8px 0}
+@media(max-width:760px){.story .wrap{grid-template-columns:minmax(0,1fr)}.bar{width:120px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div>
+    <h1>A história da Bíblia</h1>
+    <p>Do Gênesis ao Apocalipse em 34 paradas. Cada resumo segue o que o texto bíblico diz, com a passagem para você ler na sua Bíblia.</p>
+  </div>
+  <div class="prog" aria-live="polite">
+    <div><b id="done">0/34</b></div>
+    <div><small id="doneTxt">paradas concluídas</small><div class="bar"><i id="barFill" style="width:0"></i></div></div>
+  </div>
+</div></header>
+
+
+
+<section class="band road"><div class="wrap">
+  <div class="fig" id="fig"><svg id="map" role="group" aria-label="Caminho das paradas"></svg></div>
+  <div class="legend"><span style="--c:var(--at)">Antigo Testamento</span><span style="--c:var(--nt)">Novo Testamento</span><span style="--c:var(--gold)">Parada atual</span></div>
+</div></section>
+
+<section class="band story" id="story"><div class="wrap">
+  <div class="text">
+    <p class="era" id="era"></p>
+    <h2 id="title"></h2>
+    <div id="body"></div>
+    <ul class="refs" id="refs"></ul>
+    <p class="note">Leia as passagens na tradução que você usa. Este resumo não substitui o texto.</p>
+  </div>
+  <div class="quiz">
+    <h3 id="q"></h3>
+    <div id="opts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="nav">
+      <button class="btn ghost" id="prev">Anterior</button>
+      <button class="btn" id="next">Próxima parada</button>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Seu progresso fica salvo só neste aparelho. Nenhum dado é enviado.</span>
+  <button class="reset" id="reset">Recomeçar a jornada</button>
+</div></footer>
+
+<script>
+{
+const AT=[
+{t:"Criação",l:"Criação",e:"Gênesis",r:["Gênesis 1","Gênesis 2"],b:["No princípio Deus criou os céus e a terra. Em seis dias Ele fez a luz, o céu, os mares, a terra seca, as plantas, o sol, a lua, as estrelas e os animais. No sétimo dia descansou e abençoou esse dia.","Deus formou o homem do pó da terra e soprou nele o fôlego de vida. Colocou-o no jardim do Éden e, de uma costela dele, formou a mulher."],q:"Em quantos dias Deus fez a criação antes de descansar?",o:["Sete","Seis","Três"],a:1,x:"Seis dias; no sétimo Deus descansou (Gn 2:2)."},
+{t:"A queda",l:"Queda",e:"Gênesis",r:["Gênesis 3"],b:["Adão e Eva podiam comer de todas as árvores do jardim, menos da árvore do conhecimento do bem e do mal. A serpente enganou Eva, ela comeu do fruto e deu a Adão, que também comeu.","Com a desobediência entraram a dor e a morte, e os dois foram expulsos do Éden. Ainda ali, Deus anuncia que a descendência da mulher esmagaria a cabeça da serpente."],q:"De qual árvore Deus proibiu Adão e Eva de comer?",o:["Árvore da vida","Figueira","Árvore do conhecimento do bem e do mal"],a:2,x:"Gênesis 2:17."},
+{t:"Noé e o dilúvio",l:"Noé",e:"Gênesis",r:["Gênesis 6–9"],b:["A maldade tomou conta da terra, mas Noé achou graça diante de Deus. Deus mandou que ele construísse uma arca e entrasse nela com a família e casais de animais.","Choveu quarenta dias e quarenta noites. Depois do dilúvio, Deus prometeu nunca mais destruir a terra com água e deu um sinal nas nuvens."],q:"Qual foi o sinal da aliança de Deus com Noé?",o:["O arco-íris","Uma pomba","Uma estrela"],a:0,x:"O arco nas nuvens (Gn 9:13)."},
+{t:"Abraão",l:"Abraão",e:"Gênesis",r:["Gênesis 12","Gênesis 21","Gênesis 22"],b:["Deus chamou Abrão para deixar sua terra e ir para uma terra que Ele mostraria. Prometeu fazer dele uma grande nação e abençoar nele todas as famílias da terra.","Já velho, Abraão teve o filho prometido, Isaque. Depois Deus o provou no monte Moriá e, no último instante, proveu um carneiro no lugar do menino."],q:"Quantos anos Abraão tinha quando Isaque nasceu?",o:["75","100","120"],a:1,x:"Gênesis 21:5."},
+{t:"Jacó",l:"Jacó",e:"Gênesis",r:["Gênesis 25","Gênesis 28","Gênesis 32"],b:["Isaque teve os gêmeos Esaú e Jacó. Esaú vendeu seu direito de primogênito a Jacó por um prato de comida.","Fugindo, Jacó sonhou com uma escada que ia até o céu. Anos depois lutou com Deus até o amanhecer e recebeu um novo nome. Seus doze filhos deram origem às doze tribos."],q:"Qual novo nome Jacó recebeu?",o:["Israel","Abraão","Judá"],a:0,x:"Gênesis 32:28."},
+{t:"José",l:"José",e:"Gênesis",r:["Gênesis 37","Gênesis 41","Gênesis 45"],b:["José, filho amado de Jacó, foi vendido pelos irmãos por inveja e levado ao Egito. Lá foi servo, foi preso injustamente e interpretou sonhos.","Ao explicar os sonhos do faraó sobre sete anos de fartura e sete de fome, virou governador do Egito. Na fome, perdoou os irmãos e trouxe a família para perto dele."],q:"Por quantas moedas de prata José foi vendido?",o:["Trinta","Dez","Vinte"],a:2,x:"Gênesis 37:28."},
+{t:"Moisés e o Êxodo",l:"Êxodo",e:"Êxodo",r:["Êxodo 3","Êxodo 12","Êxodo 14"],b:["Os descendentes de Jacó viraram escravos no Egito. Deus falou com Moisés numa sarça que ardia sem se consumir e o enviou para libertar o povo.","O faraó resistiu e o Egito sofreu pragas. Na noite da Páscoa o povo saiu, e Deus abriu o mar Vermelho para Israel passar a pé enxuto."],q:"Quantas pragas vieram sobre o Egito?",o:["Sete","Dez","Doze"],a:1,x:"Êxodo 7 a 12."},
+{t:"Monte Sinai",l:"Sinai",e:"Êxodo e Levítico",r:["Êxodo 20","Êxodo 25","Levítico 19"],b:["No monte Sinai, Deus deu ao povo os Dez Mandamentos e fez aliança com Israel. Também deu as medidas do tabernáculo, a tenda onde Ele habitaria no meio do povo.","Levítico reúne as leis dos sacrifícios, das festas e da vida santa, incluindo o mandamento de amar o próximo como a si mesmo."],q:"Em qual monte Deus deu os Dez Mandamentos?",o:["Carmelo","Sinai","Sião"],a:1,x:"Êxodo 19 e 20."},
+{t:"O deserto",l:"Deserto",e:"Números e Deuteronômio",r:["Números 14","Números 21","Deuteronômio 34"],b:["Por incredulidade, o povo não quis entrar na terra prometida e ficou vagando no deserto. Deus os sustentou com o maná.","Em Deuteronômio, Moisés relembra a Lei ao povo. Ele viu a terra do alto do monte Nebo e morreu ali; Josué assumiu a liderança."],q:"Por quantos anos Israel andou pelo deserto?",o:["Quarenta","Sete","Setenta"],a:0,x:"Números 14:33-34."},
+{t:"Josué",l:"Josué",e:"Josué",r:["Josué 1","Josué 6"],b:["Deus disse a Josué para ser forte e corajoso, pois estaria com ele. O povo atravessou o rio Jordão e entrou na terra prometida.","Os muros de Jericó caíram depois que o povo rodeou a cidade como Deus mandou. A terra foi dividida entre as tribos."],q:"No sétimo dia, quantas vezes o povo rodeou Jericó?",o:["Uma","Três","Sete"],a:2,x:"Josué 6:15."},
+{t:"Juízes e Rute",l:"Juízes",e:"Juízes e Rute",r:["Juízes 2","Juízes 7","Rute 1"],b:["O povo se afastava de Deus, sofria opressão e clamava, e Deus levantava juízes como Débora, Gideão e Sansão para livrá-lo.","Nesse tempo vive Rute, uma moabita que ficou com a sogra Noemi e disse: o teu povo será o meu povo. Ela é bisavó do rei Davi."],q:"Com quantos homens Gideão venceu os midianitas?",o:["Trezentos","Três mil","Trinta"],a:0,x:"Juízes 7:7."},
+{t:"Samuel e Saul",l:"Samuel",e:"1 Samuel",r:["1 Samuel 1","1 Samuel 3","1 Samuel 10"],b:["Ana orou por um filho e Deus lhe deu Samuel. Ainda menino, Samuel ouviu Deus chamá-lo durante a noite e se tornou profeta.","O povo pediu um rei para ser como as outras nações. Samuel ungiu Saul, mas Saul desobedeceu a Deus e foi rejeitado."],q:"Quem foi o primeiro rei de Israel?",o:["Davi","Saul","Salomão"],a:1,x:"1 Samuel 10."},
+{t:"Davi",l:"Davi",e:"1 e 2 Samuel",r:["1 Samuel 16","1 Samuel 17","2 Samuel 7"],b:["Deus escolheu Davi, um jovem pastor, olhando para o coração e não para a aparência. Davi enfrentou o gigante Golias confiando em Deus.","Davi se tornou rei, errou e se arrependeu. Deus prometeu que da descendência dele viria um reino estabelecido para sempre."],q:"Com o que Davi derrubou Golias?",o:["Uma espada","Uma funda e uma pedra","Uma lança"],a:1,x:"1 Samuel 17:49-50."},
+{t:"Salmos",l:"Salmos",e:"Salmos",r:["Salmo 1","Salmo 23","Salmo 51"],b:["Salmos é o livro de cânticos e orações de Israel. Muitos são atribuídos a Davi. Há louvor, choro, pedido de perdão e confiança.","É um ótimo lugar para aprender a orar com sinceridade, falando com Deus sobre alegria e sobre dor."],q:"Quantos salmos tem o livro de Salmos?",o:["100","150","120"],a:1,x:"São 150 salmos."},
+{t:"Salomão e a sabedoria",l:"Salomão",e:"1 Reis, Provérbios, Eclesiastes, Cantares",r:["1 Reis 3","1 Reis 8","Provérbios 1"],b:["Salomão, filho de Davi, pediu a Deus sabedoria para governar e construiu o templo em Jerusalém.","Provérbios traz conselhos práticos e diz que o temor do Senhor é o princípio do conhecimento. Eclesiastes reflete sobre o sentido da vida e Cantares celebra o amor."],q:"O que Salomão pediu a Deus?",o:["Riquezas","Sabedoria para governar","Vitória sobre os inimigos"],a:1,x:"1 Reis 3:9."},
+{t:"Jó",l:"Jó",e:"Jó",r:["Jó 1","Jó 38","Jó 42"],b:["Jó era um homem íntegro que perdeu bens, filhos e saúde. Os amigos diziam que era castigo, mas ele não sabia por que sofria.","Deus respondeu a Jó mostrando sua grandeza na criação. No fim, Deus restaurou a vida de Jó."],q:"O que Deus fez com os bens de Jó no final?",o:["Devolveu metade","Deu o dobro","Não devolveu nada"],a:1,x:"Jó 42:10."},
+{t:"Reino dividido e Elias",l:"Elias",e:"1 e 2 Reis",r:["1 Reis 12","1 Reis 18","2 Reis 2"],b:["Depois de Salomão, o reino se dividiu em Israel, ao norte, e Judá, ao sul. Muitos reis levaram o povo à idolatria.","O profeta Elias desafiou os profetas de Baal, e Deus mandou fogo do céu sobre o altar. Elias foi levado ao céu num redemoinho e Eliseu continuou seu trabalho."],q:"Em qual monte Elias desafiou os profetas de Baal?",o:["Carmelo","Sinai","Nebo"],a:0,x:"1 Reis 18."},
+{t:"Isaías e Jeremias",l:"Isaías",e:"Isaías, Jeremias, Lamentações",r:["Isaías 7","Isaías 53","Jeremias 31"],b:["Isaías chamou o povo ao arrependimento e anunciou o Messias, falando de um servo que sofreria pelos pecados de muitos.","Jeremias avisou que Jerusalém cairia e chorou por isso. Ele também anunciou que Deus faria uma nova aliança, escrita no coração."],q:"Qual profeta anunciou que uma virgem conceberia um filho?",o:["Jeremias","Isaías","Jonas"],a:1,x:"Isaías 7:14."},
+{t:"Jonas e os profetas menores",l:"Jonas",e:"Oseias a Malaquias",r:["Jonas 1–4","Miqueias 6"],b:["Os doze livros de Oseias a Malaquias são chamados profetas menores por serem mais curtos. Eles falam de justiça, arrependimento e do amor de Deus.","Jonas fugiu do chamado de Deus, foi engolido por um grande peixe e depois pregou. A cidade se arrependeu e Deus mostrou misericórdia."],q:"Para qual cidade Deus mandou Jonas?",o:["Babilônia","Nínive","Jericó"],a:1,x:"Jonas 1:2."},
+{t:"Exílio: Ezequiel e Daniel",l:"Exílio",e:"2 Reis, Ezequiel, Daniel",r:["2 Reis 25","Ezequiel 37","Daniel 3","Daniel 6"],b:["Jerusalém e o templo foram destruídos e o povo de Judá foi levado para a Babilônia. Ezequiel teve a visão de ossos secos voltando à vida, sinal de que Deus restauraria o povo.","Daniel e seus amigos ficaram fiéis longe de casa. Os amigos foram salvos da fornalha e Daniel foi guardado na cova dos leões."],q:"Qual império levou Judá para o exílio?",o:["Babilônia","Egito","Roma"],a:0,x:"2 Reis 25."},
+{t:"A volta: Esdras, Neemias e Ester",l:"Volta",e:"Esdras, Neemias, Ester",r:["Esdras 1","Neemias 6","Ester 4"],b:["O rei persa Ciro deixou os judeus voltarem. Eles reconstruíram o templo, Neemias reconstruiu os muros e Esdras ensinou a Lei.","Na Pérsia, a rainha Ester arriscou a vida diante do rei para salvar seu povo."],q:"Em quantos dias os muros de Jerusalém foram concluídos?",o:["Sete","Quarenta","Cinquenta e dois"],a:2,x:"Neemias 6:15."},
+{t:"Malaquias e a espera",l:"Malaquias",e:"Malaquias",r:["Malaquias 3","Malaquias 4"],b:["Malaquias é o último livro do Antigo Testamento nas Bíblias cristãs. Ele anuncia que Deus enviaria um mensageiro para preparar o caminho.","Depois dele, a história ficou cerca de quatro séculos sem novos livros proféticos, até o nascimento de Jesus."],q:"Qual é o último livro do Antigo Testamento nas Bíblias cristãs?",o:["Malaquias","Zacarias","Daniel"],a:0,x:"Malaquias fecha o Antigo Testamento."}
+];
+const NT=[
+{t:"Nascimento de Jesus",l:"Nascimento",e:"Mateus e Lucas",r:["Lucas 1–2","Mateus 1–2"],b:["O anjo Gabriel anunciou a Maria que ela daria à luz um filho chamado Jesus. Antes, Isabel tinha dado à luz João, que seria o Batista.","Jesus nasceu e foi deitado numa manjedoura. Anjos avisaram os pastores e magos do oriente vieram adorá-lo."],q:"Em que cidade Jesus nasceu?",o:["Nazaré","Belém","Jerusalém"],a:1,x:"Lucas 2:4-7."},
+{t:"Batismo e tentação",l:"Batismo",e:"Mateus",r:["Mateus 3","Mateus 4"],b:["Jesus foi batizado por João no rio Jordão. O Espírito desceu como pomba e uma voz do céu disse: este é o meu Filho amado.","Depois Jesus foi ao deserto, jejuou e venceu as tentações respondendo com a Palavra de Deus."],q:"Por quantos dias Jesus jejuou no deserto?",o:["Sete","Quarenta","Três"],a:1,x:"Mateus 4:2."},
+{t:"Discípulos e milagres",l:"Milagres",e:"Evangelhos",r:["Marcos 3","João 2","João 6"],b:["Jesus escolheu doze apóstolos para estarem com Ele. Transformou água em vinho em Caná, curou doentes e acalmou a tempestade.","Com o lanche de um menino, alimentou uma multidão de cerca de cinco mil homens."],q:"Quanto alimento o menino tinha?",o:["Cinco pães e dois peixes","Sete pães","Dois pães e cinco peixes"],a:0,x:"João 6:9."},
+{t:"Ensinos e parábolas",l:"Parábolas",e:"Evangelhos",r:["Mateus 5–7","Lucas 10","Lucas 15"],b:["No Sermão do Monte, Jesus ensinou as bem-aventuranças, a oração do Pai Nosso e a amar até os inimigos.","Ele contava parábolas, histórias simples com lições profundas, como a do bom samaritano e a do filho pródigo, que volta e é recebido pelo pai com festa."],q:"Em qual livro está o Sermão do Monte?",o:["Mateus","João","Atos"],a:0,x:"Mateus 5 a 7."},
+{t:"A cruz",l:"Cruz",e:"Evangelhos",r:["Mateus 26","Mateus 27","João 19"],b:["Jesus celebrou a última ceia com os discípulos. Foi traído por Judas, preso, julgado e crucificado.","Na cruz Ele perdoou os que o crucificavam e entregou o espírito. Foi sepultado num túmulo novo."],q:"Por quanto Judas traiu Jesus?",o:["Trinta moedas de prata","Vinte moedas","Cem moedas"],a:0,x:"Mateus 26:15."},
+{t:"Ressurreição e ascensão",l:"Ressurreição",e:"Lucas e Atos",r:["Lucas 24","Atos 1","1 Coríntios 15"],b:["Ao terceiro dia Jesus ressuscitou. Mulheres encontraram o túmulo vazio e Ele apareceu aos discípulos e a muitos outros.","Depois subiu ao céu, prometendo enviar o Espírito Santo e mandando os discípulos serem suas testemunhas até os confins da terra."],q:"Por quantos dias Jesus apareceu antes de subir ao céu?",o:["Três","Quarenta","Sete"],a:1,x:"Atos 1:3."},
+{t:"Pentecostes",l:"Pentecostes",e:"Atos",r:["Atos 2"],b:["No dia de Pentecostes, o Espírito Santo veio sobre os discípulos como línguas de fogo, e eles falaram em outras línguas.","Pedro pregou sobre Jesus, muitos creram e foram batizados. Assim começou a igreja em Jerusalém."],q:"Quantas pessoas foram batizadas naquele dia?",o:["Cerca de 300","Cerca de 3 mil","Cerca de 30 mil"],a:1,x:"Atos 2:41."},
+{t:"Paulo",l:"Paulo",e:"Atos",r:["Atos 9","Atos 13","Atos 28"],b:["Saulo perseguia os cristãos até encontrar Jesus numa luz forte a caminho de uma cidade. Ele se converteu e passou a ser chamado Paulo.","Paulo fez viagens missionárias e fundou igrejas. Preso, foi levado a Roma, onde continuou anunciando o evangelho."],q:"Paulo se converteu a caminho de qual cidade?",o:["Damasco","Roma","Atenas"],a:0,x:"Atos 9:3."},
+{t:"Cartas de Paulo",l:"Cartas",e:"Romanos a Filemom",r:["Romanos 8","1 Coríntios 13","Filipenses 4"],b:["Treze cartas do Novo Testamento trazem o nome de Paulo. Ele explica a fé, corrige problemas nas igrejas e anima os cristãos.","Em Romanos fala da salvação pela graça, em Coríntios fala do amor e em Filipenses fala da alegria mesmo na prisão."],q:"Qual capítulo diz que o amor é paciente?",o:["Romanos 8","1 Coríntios 13","Gálatas 5"],a:1,x:"1 Coríntios 13:4."},
+{t:"Hebreus e Tiago",l:"Hebreus",e:"Hebreus e Tiago",r:["Hebreus 11","Tiago 1","Tiago 2"],b:["Hebreus mostra Jesus como sumo sacerdote e lembra os heróis da fé do Antigo Testamento.","Tiago é bem prático: fala de controlar a língua, de ajudar quem precisa e de uma fé que aparece nas atitudes."],q:"Segundo Tiago, a fé sem obras é o quê?",o:["Morta","Fraca","Escondida"],a:0,x:"Tiago 2:17."},
+{t:"Pedro, João e Judas",l:"Pedro e João",e:"1 Pedro a Judas",r:["1 Pedro 1","1 João 4"],b:["Pedro escreveu para cristãos que sofriam, lembrando que a esperança deles estava viva em Jesus.","João escreveu sobre o amor e a verdade, e Judas alertou contra falsos mestres."],q:"Em qual livro está escrito que Deus é amor?",o:["1 João","Judas","2 Pedro"],a:0,x:"1 João 4:8."},
+{t:"Apocalipse",l:"Apocalipse",e:"Apocalipse",r:["Apocalipse 1","Apocalipse 21–22"],b:["O apóstolo João, numa ilha, recebeu uma revelação de Jesus sobre o que haveria de acontecer.","A Bíblia termina com um novo céu e uma nova terra, onde Deus habita com seu povo e onde não haverá mais morte, nem choro, nem dor."],q:"Em que ilha João estava quando recebeu o Apocalipse?",o:["Creta","Chipre","Patmos"],a:2,x:"Apocalipse 1:9."}
+];
+const S=AT.map(s=>({...s,nt:0})).concat(NT.map(s=>({...s,nt:1}))),N=S.length,KEY="jornada-biblia-v3";
+const ok=v=>v&&Number.isInteger(v.cur)&&v.cur>=0&&v.cur<N&&Array.isArray(v.done)&&v.done.every(n=>Number.isInteger(n)&&n>=0&&n<N);
+let st={cur:0,done:[]};
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(ok(v))st=v;}catch(e){}
+const h=window.claude?.hot;
+if(ok(h?.data))st=h.data;
+h?.snapshot?.(()=>st);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const svg=$("map"),fig=$("fig");
+const colOf=s=>s.nt?"var(--nt)":"var(--at)";
+
+function draw(){
+  const W=fig.clientWidth||320,cols=W<520?4:W<900?6:8,rows=Math.ceil(N/cols),rowH=W<520?92:104,H=rows*rowH+16;
+  fig.style.height=H+"px";
+  const mx=W<520?32:48,step=(W-2*mx)/(cols-1);
+  const pts=S.map((s,i)=>{const r=Math.floor(i/cols),c=i%cols,cc=r%2?cols-1-c:c;return{x:mx+cc*step,y:28+r*rowH}});
+  let d=`M${pts[0].x},${pts[0].y}`;
+  for(let i=1;i<N;i++){const a=pts[i-1],b=pts[i];if(a.y===b.y)d+=` L${b.x},${b.y}`;else{const k=rowH/2,sg=a.x>W/2?1:-1;d+=` C${a.x+sg*k},${a.y} ${b.x+sg*k},${b.y} ${b.x},${b.y}`}}
+  const r=W<520?15:18;
+  let g=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>`;
+  g+=pts.map((p,i)=>{
+    const s=S[i],col=colOf(s),dn=st.done.includes(i),c=i===st.cur;
+    return `<g class="stop" tabindex="0" role="button" data-i="${i}" aria-label="${i+1}. ${s.t}${dn?", concluída":""}">
+      ${c?`<circle cx="${p.x}" cy="${p.y}" r="${r+7}" fill="none" stroke="var(--gold)" stroke-width="3"/>`:""}
+      <circle class="o" cx="${p.x}" cy="${p.y}" r="${r}" fill="${dn?col:"var(--bg)"}" stroke="${col}" stroke-width="3"/>
+      <text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="${dn?"var(--bg)":col}" style="stroke:none">${i+1}</text>
+      <text x="${p.x}" y="${p.y+r+21}" text-anchor="middle" font-size="${W<520?13:14}" font-weight="${c?700:500}" fill="${c?"var(--ink)":"var(--soft)"}">${s.l}</text>
+    </g>`}).join("");
+  svg.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+svg.addEventListener("click",e=>{const g=e.target.closest(".stop");if(g)go(+g.dataset.i,true)});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".stop");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go(+g.dataset.i,true)}});
+
+function render(){
+  const i=st.cur,s=S[i];
+  $("story").style.setProperty("--c",colOf(s));
+  $("era").textContent=`${s.nt?"Novo":"Antigo"} Testamento · Parada ${i+1} de ${N} · ${s.e}`;
+  $("title").textContent=s.t;
+  $("body").innerHTML=s.b.map(p=>`<p>${p}</p>`).join("");
+  $("refs").innerHTML=s.r.map(x=>`<li>${x}</li>`).join("");
+  $("q").textContent=s.q;
+  const dn=st.done.includes(i);
+  $("opts").innerHTML=s.o.map((o,k)=>`<button class="opt${dn&&k===s.a?" right":""}" data-i="${k}">${o}</button>`).join("");
+  $("fb").textContent=dn?"Você já concluiu esta parada. "+s.x:"";
+  $("prev").disabled=i===0;
+  $("next").disabled=i===N-1;
+  $("next").textContent=i===N-1?"Fim da jornada":S[i+1].nt&&!s.nt?"Ir para o Novo Testamento":"Próxima parada";
+  const n=st.done.length;
+  $("done").textContent=`${n}/${N}`;
+  $("doneTxt").textContent=n===N?"jornada completa!":"paradas concluídas";
+  $("barFill").style.width=(n/N*100)+"%";
+  draw();
+}
+$("opts").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  const s=S[st.cur],k=+b.dataset.i;
+  if(k===s.a){
+    b.classList.add("right");
+    $("fb").textContent="Isso mesmo! "+s.x;
+    if(!st.done.includes(st.cur))st.done.push(st.cur);
+    save();setTimeout(render,700);
+  }else{
+    b.classList.add("wrong");
+    $("fb").textContent="Ainda não. Releia o resumo e tente de novo.";
+  }
+});
+function go(i,scroll){st.cur=Math.max(0,Math.min(N-1,i));save();render();if(scroll)$("story").scrollIntoView({behavior:"smooth",block:"start"})}
+$("prev").onclick=()=>go(st.cur-1);
+$("next").onclick=()=>go(st.cur+1);
+let armed=false;
+$("reset").onclick=()=>{
+  if(!armed){armed=true;$("reset").textContent="Toque de novo para confirmar";setTimeout(()=>{armed=false;$("reset").textContent="Recomeçar a jornada"},3000);return}
+  st={cur:0,done:[]};save();armed=false;$("reset").textContent="Recomeçar a jornada";render();
+};
+render();
+}
+</script>
+
+<div class="install" id="install" hidden>
+  <span id="installTxt">Instale o app na tela inicial do seu celular. É grátis.</span>
+  <span style="display:flex;gap:4px"><button id="installBtn">Instalar</button><button class="x" id="installX" aria-label="Fechar">✕</button></span>
+</div>
+<script>
+{
+const box=document.getElementById("install"),btn=document.getElementById("installBtn"),txt=document.getElementById("installTxt");
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+let dismissed=false;try{dismissed=localStorage.getItem("jb-install-x")==="1"}catch(e){}
+let evt=null;const show=()=>{box.hidden=false;document.body.classList.add("has-install")},hide=()=>{box.hidden=true;document.body.classList.remove("has-install")};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();evt=e;if(!standalone&&!dismissed)show()});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(ios&&!standalone&&!dismissed){txt.textContent="Para instalar: toque em Compartilhar e depois em Adicionar à Tela de Início.";btn.hidden=true;show()}
+btn.onclick=async()=>{if(!evt)return;evt.prompt();try{await evt.userChoice}catch(e){}evt=null;hide()};
+document.getElementById("installX").onclick=()=>{hide();try{localStorage.setItem("jb-install-x","1")}catch(e){}};
+addEventListener("appinstalled",hide);
+if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})})}
+}
+</script>
+</body>
+</html>

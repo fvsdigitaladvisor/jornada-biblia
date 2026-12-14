@@ -1,0 +1,12 @@
+JORNADA PELA BÍBLIA — APP DE CELULAR (gratuito)
+
+Como publicar na Vercel:
+1. Descompacte esta pasta.
+2. Abra o terminal dentro dela e rode:  npx vercel --prod
+3. Na primeira vez ele pede login na Vercel. No final aparece o link do app.
+
+Como instalar no celular:
+- Android (Chrome): abra o link e toque em "Instalar" no aviso que aparece embaixo.
+- iPhone (Safari): abra o link, toque em Compartilhar e depois em "Adicionar à Tela de Início".
+
+Depois de aberto uma vez, o app funciona sem internet.

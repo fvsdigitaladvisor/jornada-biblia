@@ -62,6 +62,11 @@ h2{font:800 clamp(30px,4vw,42px)/1.08 Alegreya,serif;letter-spacing:-.02em;margi
 .text p{margin:0 0 14px;max-width:62ch}
 .refs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .refs li{border:1px solid var(--c);color:var(--c);border-radius:20px;padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.media{margin:0 0 18px}.media[hidden]{display:none}
+.media img{display:block;width:auto;height:auto;max-width:100%;max-height:min(460px,62vh);border-radius:12px;background:var(--line)}
+.media video{display:block;width:100%;max-width:640px;aspect-ratio:16/9;height:auto;border-radius:12px;background:#000}
+.media figcaption{color:var(--soft);font-size:15px;line-height:1.35;margin-top:8px}.media a{color:inherit}
+#vid{margin:20px 0 18px}
 .note{color:var(--soft);font-size:15px;margin-top:10px}
 .quiz{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;align-self:start}
 .quiz h3{font:700 22px/1.2 Alegreya,serif;margin:0 0 14px}
@@ -103,8 +108,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="text">
     <p class="era" id="era"></p>
     <h2 id="title"></h2>
+    <figure class="media" id="pic"><img id="picImg" alt="" decoding="async"><figcaption id="picCap"></figcaption></figure>
     <div id="body"></div>
     <ul class="refs" id="refs"></ul>
+    <figure class="media" id="vid" hidden><video id="vidEl" controls muted loop playsinline preload="none"></video><figcaption id="vidCap"></figcaption></figure>
     <p class="note">Leia as passagens na tradução que você usa. Este resumo não substitui o texto.</p>
   </div>
   <div class="quiz">
@@ -119,7 +126,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <span>Seu progresso fica salvo só neste aparelho. Nenhum dado é enviado.</span>
+  <span>Seu progresso fica salvo só neste aparelho. Nenhum dado é enviado.<br>Pinturas em domínio público, do Wikimedia Commons. Vídeos ilustrativos do Mixkit.</span>
   <button class="reset" id="reset">Recomeçar a jornada</button>
 </div></footer>
 
@@ -163,6 +170,41 @@ const NT=[
 {t:"Pedro, João e Judas",l:"Pedro e João",e:"1 Pedro a Judas",r:["1 Pedro 1","1 João 4"],b:["Pedro escreveu para cristãos que sofriam, lembrando que a esperança deles estava viva em Jesus.","João escreveu sobre o amor e a verdade, e Judas alertou contra falsos mestres."],q:"Em qual livro está escrito que Deus é amor?",o:["1 João","Judas","2 Pedro"],a:0,x:"1 João 4:8."},
 {t:"Apocalipse",l:"Apocalipse",e:"Apocalipse",r:["Apocalipse 1","Apocalipse 21–22"],b:["O apóstolo João, numa ilha, recebeu uma revelação de Jesus sobre o que haveria de acontecer.","A Bíblia termina com um novo céu e uma nova terra, onde Deus habita com seu povo e onde não haverá mais morte, nem choro, nem dor."],q:"Em que ilha João estava quando recebeu o Apocalipse?",o:["Creta","Chipre","Patmos"],a:2,x:"Apocalipse 1:9."}
 ];
+// [título da obra, autor, largura, altura, arquivo no Wikimedia Commons, título do vídeo (Mixkit) se houver]
+const M=[["A criação da luz","Gustave Doré",762,960,"001.The_Creation_of_Light.jpg","Via Láctea sobre as montanhas"],
+["Expulsão do Jardim do Éden","Thomas Cole",960,694,"Thomas_Cole_-_Expulsion_from_the_Garden_of_Eden_-_Google_Art_Project.jpg"],
+["A arca de Noé","Edward Hicks",960,838,"Edward_Hicks,_American_-_Noah%27s_Ark_-_Google_Art_Project.jpg","Nuvens de tempestade"],
+["A viagem de Abraão a Canaã","Pieter Lastman",960,615,"Lastman,_Pieter_-_Abraham%27s_Journey_to_Canaan_-_1614.jpg","Camelos no deserto"],
+["A escada de Jacó","William Blake",754,960,"Blake_jacobsladder.jpg"],
+["José reconhecido pelos irmãos","Peter von Cornelius",960,776,"Peter_von_Cornelius_-_The_Recognition_of_Joseph_by_his_Brothers_-_WGA05272.jpg"],
+["A travessia do Mar Vermelho","Cornelis de Wael",960,581,"Cornelis_de_Wael_-_Crossing_of_the_Red_Sea.jpg"],
+["Moisés com os Dez Mandamentos","Rembrandt",769,960,"Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg"],
+["A colheita do maná","Bacchiacca",809,960,"The_Gathering_of_Manna-1540_1555-Bacchiacca.jpg","Dunas do deserto"],
+["Josué atravessa o rio Jordão","Benjamin West",960,655,"Benjamin_West_-_Joshua_passing_the_River_Jordan_with_the_Ark_of_the_Covenant_-_Google_Art_Project.jpg"],
+["O verão, ou Rute e Boaz","Nicolas Poussin",960,691,"Nicolas_Poussin_-_Summer_(Ruth_and_Boaz)_-_WGA18342.jpg","Trigo ao vento"],
+["O menino Samuel","Joshua Reynolds",754,960,"InfantSamuel.jpg"],
+["Davi, o pastor","Elizabeth Jane Gardner",663,960,"David_the_Shepherd,_Elizabeth_Jane_Gardner.jpg"],
+["O rei Davi tocando harpa","Gerard van Honthorst",768,960,"Gerard_van_Honthorst_-_King_David_Playing_the_Harp_-_Google_Art_Project.jpg","Ovelhas no campo"],
+["O julgamento de Salomão","Francisco Gutiérrez Cabello",960,628,"Francisco_Guti%C3%A9rrez_Cabello_-_The_Judgment_of_Solomon_-_Google_Art_Project.jpg"],
+["Jó (detalhe)","Léon Bonnat",960,489,"L%C3%A9on_Bonnat_-_Job.jpg","Noite estrelada no deserto"],
+["Elias levado na carruagem de fogo","Giuseppe Angeli",960,628,"Elijah_Taken_Up_in_a_Chariot_of_Fire_E11219.jpg"],
+["Jeremias lamenta a destruição de Jerusalém","Rembrandt",755,960,"Rembrandt_-_Jeremiah_lamenting.jpg"],
+["Jonas e o grande peixe","Pieter Lastman",960,650,"Pieter_Lastman_-_Jonah_and_the_Whale_-_Google_Art_Project.jpg","Luz no fundo do mar"],
+["Daniel na cova dos leões","Peter Paul Rubens",960,650,"Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions%27_Den_-_Google_Art_Project.jpg"],
+["Ester diante de Assuero","Artemisia Gentileschi",960,734,"Esther_before_Ahasuerus_MET_DT1440.jpg"],
+["O profeta Malaquias","gravura florentina, Francesco Rosselli ou Baccio Baldini",611,960,"The_Prophet_Malachi,_from_Prophets_and_Sibyls_MET_DP833954.jpg"],
+["O nascimento de Jesus","Federico Barocci",756,960,"Federico_Barocci,_Nativity_(Prado).jpg"],
+["O batismo de Cristo","Andrea del Verrocchio e Leonardo da Vinci",806,960,"Andrea_del_Verrocchio,_Leonardo_da_Vinci_-_Baptism_of_Christ_-_Uffizi.jpg"],
+["Cristo na tempestade no mar da Galileia","Rembrandt",772,960,"Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg","Lago ao entardecer"],
+["A volta do filho pródigo","Rembrandt",736,960,"Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg"],
+["Cristo crucificado","Diego Velázquez",644,960,"Cristo_crucificado.jpg"],
+["Cristo ressuscitado aparece a Maria Madalena","Alexander Ivanov",960,722,"Alexander_Ivanov_-_Christ%27s_Appearance_to_Mary_Magdalene_after_the_Resurrection_-_Google_Art_Project.jpg","Nascer do sol"],
+["Pentecostes","Jean Restout",960,565,"Jean_II_Restout_-_Pentecost_-_WGA19318.jpg","Chamas de fogo"],
+["A conversão no caminho de Damasco","Caravaggio",731,960,"Conversion_on_the_Way_to_Damascus-Caravaggio_(c.1600-1).jpg"],
+["Paulo escrevendo suas cartas","Valentin de Boulogne",960,707,"Valentin_de_Boulogne_-_Saint_Paul_Writing_His_Epistles_-_BF.1991.4_-_Museum_of_Fine_Arts.jpg"],
+["O apóstolo Tiago","Peter Paul Rubens",727,960,"Rubens_apostel_jakobus_mindere_grt.jpg"],
+["João e Pedro, de Os quatro apóstolos","Albrecht Dürer",336,960,"Albrecht_D%C3%BCrer_-_The_Four_Apostles,_Saints_John_and_Peter.jpg"],
+["As planícies do céu","John Martin",960,615,"John_Martin_-_The_Plains_of_Heaven_-_Google_Art_Project.jpg","Nuvens no céu"]];
 const S=AT.map(s=>({...s,nt:0})).concat(NT.map(s=>({...s,nt:1}))),N=S.length,KEY="jornada-biblia-v3";
 const ok=v=>v&&Number.isInteger(v.cur)&&v.cur>=0&&v.cur<N&&Array.isArray(v.done)&&v.done.every(n=>Number.isInteger(n)&&n>=0&&n<N);
 let st={cur:0,done:[]};
@@ -198,11 +240,29 @@ const ro=new ResizeObserver(draw);ro.observe(fig);
 svg.addEventListener("click",e=>{const g=e.target.closest(".stop");if(g)go(+g.dataset.i,true)});
 svg.addEventListener("keydown",e=>{const g=e.target.closest(".stop");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go(+g.dataset.i,true)}});
 
+let midia=-1;
+const calmo=matchMedia("(prefers-reduced-motion: reduce)");
+const vid=$("vidEl");vid.muted=true;
+const toca=new IntersectionObserver(([e])=>{if(!vid.getAttribute("src"))return;if(!e.isIntersecting)vid.pause();else if(!calmo.matches&&!navigator.connection?.saveData)vid.play().catch(()=>{})},{threshold:.5});
+toca.observe(vid);
+$("picImg").onerror=()=>{$("pic").hidden=true};
+vid.onerror=()=>{if(vid.getAttribute("src"))$("vid").hidden=true};
+function mostraMidia(i){
+  if(midia===i)return;midia=i;
+  const [t,a,w,h,arq,vt]=M[i],id=String(i+1).padStart(2,"0"),im=$("picImg");
+  $("pic").hidden=false;im.width=w;im.height=h;im.alt="Obra: "+t+", de "+a;im.src="/midia/"+id+".webp";
+  const l=document.createElement("a");l.href="https://commons.wikimedia.org/wiki/File:"+arq;l.target="_blank";l.rel="noopener noreferrer";l.textContent=t;
+  $("picCap").replaceChildren(l,", de "+a);
+  vid.pause();
+  if(vt){vid.poster="/midia/"+id+"-capa.webp";vid.src="/midia/"+id+".mp4";vid.setAttribute("aria-label","Vídeo ilustrativo sem som: "+vt);$("vidCap").textContent="Vídeo ilustrativo, sem som: "+vt;$("vid").hidden=false;toca.unobserve(vid);toca.observe(vid)}
+  else{$("vid").hidden=true;vid.removeAttribute("src");vid.removeAttribute("poster");vid.load()}
+}
 function render(){
   const i=st.cur,s=S[i];
   $("story").style.setProperty("--c",colOf(s));
   $("era").textContent=`${s.nt?"Novo":"Antigo"} Testamento · Parada ${i+1} de ${N} · ${s.e}`;
   $("title").textContent=s.t;
+  mostraMidia(i);
   $("body").innerHTML=s.b.map(p=>`<p>${p}</p>`).join("");
   $("refs").innerHTML=s.r.map(x=>`<li>${x}</li>`).join("");
   $("q").textContent=s.q;

@@ -1,12 +1,15 @@
-const V="jornada-v2";
+const V="jornada-v3";
 const CORE=["/","/manifest.webmanifest","/icon-192.png","/icon-512.png","/apple-touch-icon.png","/favicon.png","/fvs-trava.js"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+// As 34 pinturas ficam guardadas para uso sem internet. Se alguma falhar, o app instala mesmo assim.
+const IMG=Array.from({length:34},(_,i)=>"/midia/"+String(i+1).padStart(2,"0")+".webp");
+self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>Promise.allSettled(IMG.map(u=>c.add(u))))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
   const r=e.request;if(r.method!=="GET")return;
   const u=new URL(r.url);
   const ok=u.origin===location.origin||u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com";
   if(!ok)return;
+  if(r.headers.has("range")||u.pathname.endsWith(".mp4"))return; // vídeo vai direto à rede
   if(r.mode==="navigate"){
     e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put("/",c));return res}).catch(()=>caches.match("/")));
     return;

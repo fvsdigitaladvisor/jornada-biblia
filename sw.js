@@ -1,5 +1,5 @@
-const V="jornada-v7";
-const CORE=["/","/manifest.webmanifest","/icon-192.png","/icon-512.png","/apple-touch-icon.png","/favicon.png","/fvs-trava.js","/midia/fundo/01.webp","/midia/logo.webp"];
+const V="jornada-v8";
+const CORE=["/","/manifest.webmanifest","/icon-192.png","/icon-512.png","/apple-touch-icon.png?v=2","/favicon.png?v=2","/fvs-trava.js","/midia/fundo/01.webp","/midia/logo.webp"];
 // As 34 fotos ficam guardadas para uso sem internet. Se alguma falhar, o app instala mesmo assim.
 const IMG=Array.from({length:34},(_,i)=>"/midia/"+String(i+1).padStart(2,"0")+".webp");
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>Promise.allSettled(IMG.map(u=>c.add(u))))).then(()=>self.skipWaiting()))});

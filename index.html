@@ -121,7 +121,7 @@ html{background:#0c1120}body{background:transparent}
 .btn:not(:disabled):hover{transform:translateY(-2px)}.btn:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 #070b17}
 .guia h2:focus{outline:none}
 .btn:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.quiz,.opt,.btn,.lift{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.placa,.topo-app h1::before,.quiz,.opt,.btn,.lift{transform:none!important}}
 /* Aprenda a orar */
 .orar{margin-top:18px;min-height:52px;padding:12px 22px;border:0;border-radius:14px;cursor:pointer;font:700 19px "Alegreya Sans",sans-serif;color:#1b1406;background:linear-gradient(#ffdc8a,#e3a93a);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 5px 0 #7d5712,0 0 26px rgba(255,196,84,.55);transition:transform .1s,box-shadow .1s}
 .orar:active{transform:translateY(4px);box-shadow:0 1px 0 #7d5712,0 0 18px rgba(255,196,84,.6)}
@@ -154,7 +154,13 @@ html{background:#0c1120}body{background:transparent}
 @media(prefers-reduced-motion:reduce){.carta{animation:none!important;transform:rotateX(3deg) rotateY(-6deg)}}
 /* Logomarca no lugar do título */
 .topo-app{display:flex;align-items:center;gap:20px 36px}
-.topo-app h1{flex:none;line-height:0}
+.topo-app p{font-size:clamp(22px,2.2vw,28px);line-height:1.4;max-width:680px;text-wrap:balance}
+/* Parallax da logomarca: o brilho de trás anda para um lado e a placa, para o outro */
+.topo-app h1{flex:none;line-height:0;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.topo-app h1::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(255,196,84,.42),rgba(255,170,60,.14) 45%,transparent 68%);transform:translate(calc(var(--px,0)*-26px),calc(var(--py,0)*-20px))}
+.placa{position:relative;display:block;will-change:transform;transform:perspective(800px) translate(calc(var(--px,0)*18px),calc(var(--py,0)*14px)) rotateY(calc(var(--px,0)*16deg)) rotateX(calc(var(--py,0)*-13deg))}
+.placa canvas{position:absolute;pointer-events:none;max-width:none}
+.placa canvas[hidden]{display:none}
 .topo-app h1 img{width:clamp(230px,23vw,290px);height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
 @media(max-width:700px){.topo-app{flex-direction:column;align-items:flex-start}.topo-app h1{align-self:center}header .wrap>.topo-app{width:100%}}
 /* Máquina de escrever: o texto inteiro já ocupa o seu lugar; as letras só aparecem uma a uma */
@@ -172,7 +178,7 @@ header p,.prog small,footer{text-shadow:0 1px 4px rgba(0,0,0,.7)}
 
 <header class="band"><div class="wrap">
   <div class="topo-app">
-    <h1><img src="/midia/logo.webp" alt="A história da Bíblia, FVS.ARTS.IA" width="720" height="720" fetchpriority="high"></h1>
+    <h1 id="logo"><span class="placa"><img src="/midia/logo.webp" alt="A história da Bíblia, FVS.ARTS.IA" width="720" height="720" fetchpriority="high"><canvas id="po" aria-hidden="true" hidden></canvas></span></h1>
     <div><p class="maq">Do Gênesis ao Apocalipse em 34 paradas. Cada resumo segue o que o texto bíblico diz, com a passagem para você ler na sua Bíblia.</p>
     <button type="button" class="orar" id="orar" aria-haspopup="dialog">Aprenda a orar</button></div>
   </div>
@@ -368,6 +374,31 @@ addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;alvo.x=lim(
 addEventListener("deviceorientation",e=>{if(e.gamma==null||e.beta==null)return;base??={g:e.gamma,b:e.beta};base.g+=(e.gamma-base.g)*.01;base.b+=(e.beta-base.b)*.01;alvo.x=lim((e.gamma-base.g)/18);alvo.y=lim((e.beta-base.b)/18);vai()});
 const rola=()=>{const q=fig.getBoundingClientRect();alvo.s=lim((q.top+q.height/2-innerHeight/2)/innerHeight);if(matchMedia("(hover: none)").matches&&!base)alvo.y=alvo.s;vai()};
 addEventListener("scroll",rola,{passive:true});mq.addEventListener("change",vai);rola();
+}
+{ // logomarca: ao tocar, se desfaz em pedacinhos levados pelo vento e depois se refaz
+const h=$("logo"),im=h.querySelector("img"),cv=$("po"),c=cv.getContext("2d");let ativa=false;
+const IDA=1900,FORA=450,VOLTA=1500,ESPALHA=.55;
+h.addEventListener("click",()=>{
+  if(ativa||!im.complete||!im.naturalWidth)return;ativa=true;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){im.animate([{opacity:1},{opacity:0,offset:.3},{opacity:0,offset:.6},{opacity:1}],2000).onfinish=()=>{ativa=false};return}
+  const L=im.offsetWidth,dpr=Math.min(devicePixelRatio||1,2),W=Math.round(L*dpr),folga=Math.round(W*.45),lado=Math.max(4,Math.round(W/72));
+  cv.width=cv.height=W+folga*2;cv.style.width=cv.style.height=cv.width/dpr+"px";cv.style.left=cv.style.top=-folga/dpr+"px";
+  const base=document.createElement("canvas");base.width=base.height=W;const b=base.getContext("2d",{willReadFrequently:true});b.drawImage(im,0,0,W,W);
+  const px=b.getImageData(0,0,W,W).data,partes=[];
+  for(let y=0;y<W;y+=lado)for(let x=0;x<W;x+=lado){
+    const mx=Math.min(W-1,x+(lado>>1)),my=Math.min(W-1,y+(lado>>1));let cheio=px[(my*W+mx)*4+3]>20;
+    if(!cheio)cheio=px[(y*W+x)*4+3]>20||px[(my*W+x)*4+3]>20||px[(y*W+mx)*4+3]>20;
+    if(cheio)partes.push({x,y,a:(1-(x/W*.65+(1-y/W)*.35))*.8+Math.random()*.2,vx:(.12+Math.random()*.32)*W,vy:-(.04+Math.random()*.3)*W,g:Math.random()*6.28,o:(.02+Math.random()*.05)*W})}
+  const pinta=q=>{c.clearRect(0,0,cv.width,cv.height);
+    for(const p of partes){let k=(q-p.a*(1-ESPALHA))/ESPALHA;if(k>=1)continue;if(k<0)k=0;
+      const e=k*k,s=lado*(1-k*.75);c.globalAlpha=1-e;
+      c.drawImage(base,p.x,p.y,lado,lado,folga+p.x+p.vx*e+Math.sin(p.g+k*5)*p.o*k,folga+p.y+p.vy*e+Math.cos(p.g+k*4)*p.o*k,s,s)}
+    c.globalAlpha=1};
+  let t0=0;pinta(0);cv.hidden=false;im.style.opacity=0;
+  const quadro=t=>{t0||=t;const d=t-t0;
+    if(d>=IDA+FORA+VOLTA){im.style.opacity="";cv.hidden=true;cv.width=cv.height=1;ativa=false;return}
+    pinta(d<IDA?d/IDA:d<IDA+FORA?1:1-(d-IDA-FORA)/VOLTA);requestAnimationFrame(quadro)};
+  requestAnimationFrame(quadro)});
 }
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){ // texto do topo em máquina de escrever
 const cria=c=>{const s=document.createElement("span");s.className=c;return s};

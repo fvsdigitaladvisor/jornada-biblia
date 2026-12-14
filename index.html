@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jornada pela Bíblia</title>
 <meta name="description" content="A história da Bíblia do Gênesis ao Apocalipse em 34 paradas, com perguntas. Gratuito.">
-<meta name="theme-color" content="#3f5a2b">
+<meta name="theme-color" content="#0c1120">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jornada Bíblia">
@@ -65,7 +65,7 @@ h2{font:800 clamp(30px,4vw,42px)/1.08 Alegreya,serif;letter-spacing:-.02em;margi
 .media{margin:0 0 18px}.media[hidden]{display:none}
 .media img{display:block;width:auto;height:auto;max-width:100%;max-height:min(460px,62vh);border-radius:12px;background:var(--line)}
 .media video{display:block;width:100%;max-width:640px;aspect-ratio:16/9;height:auto;border-radius:12px;background:#000}
-.media figcaption{color:var(--soft);font-size:15px;line-height:1.35;margin-top:8px}.media a{color:inherit}
+.media figcaption{color:var(--soft);font-size:15px;line-height:1.35;margin-top:8px}.media a{color:inherit}.media small{font-size:14px}
 #vid{margin:20px 0 18px}
 .note{color:var(--soft);font-size:15px;margin-top:10px}
 .quiz{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;align-self:start}
@@ -82,14 +82,71 @@ h2{font:800 clamp(30px,4vw,42px)/1.08 Alegreya,serif;letter-spacing:-.02em;margi
 footer{color:var(--soft);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .reset{background:none;border:0;color:var(--soft);text-decoration:underline;font:inherit;cursor:pointer;padding:8px 0}
+/* Fundo: nuvens de tempestade no app inteiro, quadro a quadro conforme a rolagem. O app usa sempre as cores escuras. */
+:root,:root[data-theme]{color-scheme:dark;--bg:#0c1120;--ink:#f3f4ee;--soft:#e3e6ee;--line:#3a4358;--panel:#151c2f}
+html{background:#0c1120}body{background:transparent}
+.ceu{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:#0c1120 url("/midia/fundo/01.webp") center/cover}
+.ceu canvas{width:100%;height:100%;display:block}
+.ceu::after{content:"";position:absolute;inset:0;background:rgba(7,10,18,.64)}
+.story{background:rgba(10,15,29,.72)}
+/* Paradas em 3D: --px e --py (de -1 a 1) vêm do mouse, da inclinação do celular e da rolagem */
+.ceu{inset:-28px;height:calc(100lvh + 56px);transform:translate3d(calc(var(--px,0)*-16px),calc(var(--py,0)*-14px),0)}
+.fig svg{overflow:visible}
+.rua{transform:translate(calc(var(--px,0)*-3px),calc(var(--py,0)*-3px))}
+.ob{transform:translate(calc(var(--px,0)*var(--d)*8px),calc(var(--py,0)*var(--d)*6px + var(--sy,0)*(var(--d) - 1)*46px))}
+.ly{transform:translate(calc(var(--px,0)*var(--t)*-1.5px),calc(var(--t)*1.5px + var(--py,0)*var(--t)*-1.1px))}
+.lift{transition:transform .18s ease-out}
+@media(hover:hover){.stop:hover .lift{transform:translateY(-5px)}}
+.stop:active .lift{transform:translateY(3px)}
+.legend{gap:12px 14px;margin-top:22px}
+.legend button{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 16px;border:0;border-radius:12px;cursor:pointer;font:700 16px "Alegreya Sans",sans-serif;color:var(--ink);background:linear-gradient(#2b3653,#1a2238);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 0 #0a0e1b,0 10px 16px rgba(0,0,0,.45);transition:transform .1s,box-shadow .1s}
+.legend button::before{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff9,transparent 45%),var(--c);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.legend button:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 0 #0a0e1b,0 3px 6px rgba(0,0,0,.45)}
+.legend button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* Pergunta em 3D com neon na cor do testamento (--c) */
+.quiz{--n:var(--c);position:relative;transform-style:preserve-3d;transform:perspective(1000px) rotateY(calc(var(--px,0)*7deg)) rotateX(calc(var(--py,0)*-5deg));background:linear-gradient(160deg,#18213a,#0a0f1e 70%);border:2px solid var(--n);border-radius:18px;padding:26px 24px 30px;
+  box-shadow:0 0 6px var(--n),0 0 26px color-mix(in srgb,var(--n) 55%,transparent),inset 0 0 22px color-mix(in srgb,var(--n) 22%,transparent),0 12px 0 -2px #060914,0 30px 44px rgba(0,0,0,.6)}
+.quiz h3{font-size:24px;transform:translateZ(34px);color:#fff;text-shadow:0 0 14px color-mix(in srgb,var(--n) 75%,transparent)}
+#opts{transform-style:preserve-3d;transform:translateZ(22px)}
+.quiz .nav,.quiz .fb{transform:translateZ(26px)}
+.opt{--n:var(--c);font-weight:700;margin-bottom:16px;min-height:52px;color:#fff;border:1.5px solid color-mix(in srgb,var(--n) 65%,transparent);border-radius:12px;background:linear-gradient(#26314f,#161e35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 0 #070b17,0 0 12px color-mix(in srgb,var(--n) 25%,transparent),0 12px 16px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s,border-color .12s}
+.opt:hover,.opt:focus-visible{border-color:var(--n);transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 9px 0 #070b17,0 0 8px var(--n),0 0 24px color-mix(in srgb,var(--n) 65%,transparent)}
+.opt:active{transform:translateY(5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 0 #070b17,0 0 14px var(--n)}
+.opt.right,.opt.wrong{border-color:var(--n);background:linear-gradient(color-mix(in srgb,var(--n) 38%,#161e35),color-mix(in srgb,var(--n) 18%,#10172a));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 0 #070b17,0 0 8px var(--n),0 0 28px color-mix(in srgb,var(--n) 70%,transparent)}
+.opt.right{--n:#5dff8f}.opt.wrong{--n:#ff6b5e}
+.quiz .nav{gap:14px}
+.btn{border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 5px 0 color-mix(in srgb,var(--c) 45%,#000),0 0 20px color-mix(in srgb,var(--c) 55%,transparent);transition:transform .1s,box-shadow .1s}
+.btn.ghost{background:linear-gradient(#26314f,#161e35);color:#fff;border-color:color-mix(in srgb,var(--c) 50%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 5px 0 #070b17}
+.btn:not(:disabled):hover{transform:translateY(-2px)}.btn:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 #070b17}
+.guia h2:focus{outline:none}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.quiz,.opt,.btn,.lift{transform:none!important}}
+/* Aprenda a orar */
+.orar{margin-top:18px;min-height:52px;padding:12px 22px;border:0;border-radius:14px;cursor:pointer;font:700 19px "Alegreya Sans",sans-serif;color:#1b1406;background:linear-gradient(#ffdc8a,#e3a93a);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 5px 0 #7d5712,0 0 26px rgba(255,196,84,.55);transition:transform .1s,box-shadow .1s}
+.orar:active{transform:translateY(4px);box-shadow:0 1px 0 #7d5712,0 0 18px rgba(255,196,84,.6)}
+.orar:focus-visible,.guia button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.guia{--c:#ffc95c;box-sizing:border-box;width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px 24px 30px;border:2px solid var(--c);border-radius:18px;color:var(--ink);background:linear-gradient(160deg,#1d2338,#0a0f1e 70%);box-shadow:0 0 6px var(--c),0 0 30px rgba(255,201,92,.45),inset 0 0 22px rgba(255,201,92,.14)}
+.guia::backdrop{background:rgba(4,6,12,.8)}
+.guia .topo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.guia .era{margin-top:8px}
+.guia h2{margin:0 0 12px;font-size:clamp(28px,5vw,36px)}
+.guia p{margin:0 0 14px}
+.guia .fechar{flex:none;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#1a2238;color:var(--ink);font-size:18px;cursor:pointer}
+.guia blockquote{margin:0 0 14px;padding:14px 16px;border-left:4px solid var(--c);border-radius:0 12px 12px 0;background:rgba(255,201,92,.1);font:700 20px/1.4 Alegreya,serif;white-space:pre-line}
+.guia .refs{margin:0 0 22px}
+header p,.prog small,footer{text-shadow:0 1px 4px rgba(0,0,0,.7)}
 @media(max-width:760px){.story .wrap{grid-template-columns:minmax(0,1fr)}.bar{width:120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+
+<div class="ceu" aria-hidden="true"><canvas id="ceu"></canvas></div>
 
 <header class="band"><div class="wrap">
   <div>
     <h1>A história da Bíblia</h1>
     <p>Do Gênesis ao Apocalipse em 34 paradas. Cada resumo segue o que o texto bíblico diz, com a passagem para você ler na sua Bíblia.</p>
+    <button type="button" class="orar" id="orar" aria-haspopup="dialog">Aprenda a orar</button>
   </div>
   <div class="prog" aria-live="polite">
     <div><b id="done">0/34</b></div>
@@ -101,7 +158,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section class="band road"><div class="wrap">
   <div class="fig" id="fig"><svg id="map" role="group" aria-label="Caminho das paradas"></svg></div>
-  <div class="legend"><span style="--c:var(--at)">Antigo Testamento</span><span style="--c:var(--nt)">Novo Testamento</span><span style="--c:var(--gold)">Parada atual</span></div>
+  <div class="legend"><button type="button" id="irAT" style="--c:var(--at)">Antigo Testamento</button><button type="button" id="irNT" style="--c:var(--nt)">Novo Testamento</button><button type="button" id="irAtual" style="--c:var(--gold)">Parada atual</button></div>
 </div></section>
 
 <section class="band story" id="story"><div class="wrap">
@@ -125,9 +182,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </div></section>
 
+<dialog class="guia" id="guia" aria-labelledby="gTit">
+  <div class="topo"><p class="era" id="gPasso" aria-live="polite"></p><button type="button" class="fechar" id="gX" aria-label="Fechar">✕</button></div>
+  <h2 id="gTit" tabindex="-1"></h2>
+  <p id="gTxt"></p>
+  <blockquote id="gFala"></blockquote>
+  <ul class="refs" id="gRefs"></ul>
+  <div class="nav"><button type="button" class="btn ghost" id="gAnt">Voltar</button><button type="button" class="btn" id="gProx">Próximo passo</button></div>
+</dialog>
+
 <footer class="band"><div class="wrap">
-  <span>Seu progresso fica salvo só neste aparelho. Nenhum dado é enviado.<br>Pinturas em domínio público, do Wikimedia Commons. Vídeos ilustrativos do Mixkit.</span>
-  <button class="reset" id="reset">Recomeçar a jornada</button>
+  <span>Seu progresso fica salvo só neste aparelho. Nenhum dado é enviado.<br>Fotos ilustrativas de bancos livres, redimensionadas, com crédito em cada parada. Vídeos do Mixkit.</span>
+  <span><button class="reset" id="reset">Recomeçar a jornada</button></span>
 </div></footer>
 
 <script>
@@ -170,41 +236,41 @@ const NT=[
 {t:"Pedro, João e Judas",l:"Pedro e João",e:"1 Pedro a Judas",r:["1 Pedro 1","1 João 4"],b:["Pedro escreveu para cristãos que sofriam, lembrando que a esperança deles estava viva em Jesus.","João escreveu sobre o amor e a verdade, e Judas alertou contra falsos mestres."],q:"Em qual livro está escrito que Deus é amor?",o:["1 João","Judas","2 Pedro"],a:0,x:"1 João 4:8."},
 {t:"Apocalipse",l:"Apocalipse",e:"Apocalipse",r:["Apocalipse 1","Apocalipse 21–22"],b:["O apóstolo João, numa ilha, recebeu uma revelação de Jesus sobre o que haveria de acontecer.","A Bíblia termina com um novo céu e uma nova terra, onde Deus habita com seu povo e onde não haverá mais morte, nem choro, nem dor."],q:"Em que ilha João estava quando recebeu o Apocalipse?",o:["Creta","Chipre","Patmos"],a:2,x:"Apocalipse 1:9."}
 ];
-// [título da obra, autor, largura, altura, arquivo no Wikimedia Commons, título do vídeo (Mixkit) se houver]
-const M=[["A criação da luz","Gustave Doré",762,960,"001.The_Creation_of_Light.jpg","Via Láctea sobre as montanhas"],
-["Expulsão do Jardim do Éden","Thomas Cole",960,694,"Thomas_Cole_-_Expulsion_from_the_Garden_of_Eden_-_Google_Art_Project.jpg"],
-["A arca de Noé","Edward Hicks",960,838,"Edward_Hicks,_American_-_Noah%27s_Ark_-_Google_Art_Project.jpg","Nuvens de tempestade"],
-["A viagem de Abraão a Canaã","Pieter Lastman",960,615,"Lastman,_Pieter_-_Abraham%27s_Journey_to_Canaan_-_1614.jpg","Camelos no deserto"],
-["A escada de Jacó","William Blake",754,960,"Blake_jacobsladder.jpg"],
-["José reconhecido pelos irmãos","Peter von Cornelius",960,776,"Peter_von_Cornelius_-_The_Recognition_of_Joseph_by_his_Brothers_-_WGA05272.jpg"],
-["A travessia do Mar Vermelho","Cornelis de Wael",960,581,"Cornelis_de_Wael_-_Crossing_of_the_Red_Sea.jpg"],
-["Moisés com os Dez Mandamentos","Rembrandt",769,960,"Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg"],
-["A colheita do maná","Bacchiacca",809,960,"The_Gathering_of_Manna-1540_1555-Bacchiacca.jpg","Dunas do deserto"],
-["Josué atravessa o rio Jordão","Benjamin West",960,655,"Benjamin_West_-_Joshua_passing_the_River_Jordan_with_the_Ark_of_the_Covenant_-_Google_Art_Project.jpg"],
-["O verão, ou Rute e Boaz","Nicolas Poussin",960,691,"Nicolas_Poussin_-_Summer_(Ruth_and_Boaz)_-_WGA18342.jpg","Trigo ao vento"],
-["O menino Samuel","Joshua Reynolds",754,960,"InfantSamuel.jpg"],
-["Davi, o pastor","Elizabeth Jane Gardner",663,960,"David_the_Shepherd,_Elizabeth_Jane_Gardner.jpg"],
-["O rei Davi tocando harpa","Gerard van Honthorst",768,960,"Gerard_van_Honthorst_-_King_David_Playing_the_Harp_-_Google_Art_Project.jpg","Ovelhas no campo"],
-["O julgamento de Salomão","Francisco Gutiérrez Cabello",960,628,"Francisco_Guti%C3%A9rrez_Cabello_-_The_Judgment_of_Solomon_-_Google_Art_Project.jpg"],
-["Jó (detalhe)","Léon Bonnat",960,489,"L%C3%A9on_Bonnat_-_Job.jpg","Noite estrelada no deserto"],
-["Elias levado na carruagem de fogo","Giuseppe Angeli",960,628,"Elijah_Taken_Up_in_a_Chariot_of_Fire_E11219.jpg"],
-["Jeremias lamenta a destruição de Jerusalém","Rembrandt",755,960,"Rembrandt_-_Jeremiah_lamenting.jpg"],
-["Jonas e o grande peixe","Pieter Lastman",960,650,"Pieter_Lastman_-_Jonah_and_the_Whale_-_Google_Art_Project.jpg","Luz no fundo do mar"],
-["Daniel na cova dos leões","Peter Paul Rubens",960,650,"Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions%27_Den_-_Google_Art_Project.jpg"],
-["Ester diante de Assuero","Artemisia Gentileschi",960,734,"Esther_before_Ahasuerus_MET_DT1440.jpg"],
-["O profeta Malaquias","gravura florentina, Francesco Rosselli ou Baccio Baldini",611,960,"The_Prophet_Malachi,_from_Prophets_and_Sibyls_MET_DP833954.jpg"],
-["O nascimento de Jesus","Federico Barocci",756,960,"Federico_Barocci,_Nativity_(Prado).jpg"],
-["O batismo de Cristo","Andrea del Verrocchio e Leonardo da Vinci",806,960,"Andrea_del_Verrocchio,_Leonardo_da_Vinci_-_Baptism_of_Christ_-_Uffizi.jpg"],
-["Cristo na tempestade no mar da Galileia","Rembrandt",772,960,"Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg","Lago ao entardecer"],
-["A volta do filho pródigo","Rembrandt",736,960,"Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg"],
-["Cristo crucificado","Diego Velázquez",644,960,"Cristo_crucificado.jpg"],
-["Cristo ressuscitado aparece a Maria Madalena","Alexander Ivanov",960,722,"Alexander_Ivanov_-_Christ%27s_Appearance_to_Mary_Magdalene_after_the_Resurrection_-_Google_Art_Project.jpg","Nascer do sol"],
-["Pentecostes","Jean Restout",960,565,"Jean_II_Restout_-_Pentecost_-_WGA19318.jpg","Chamas de fogo"],
-["A conversão no caminho de Damasco","Caravaggio",731,960,"Conversion_on_the_Way_to_Damascus-Caravaggio_(c.1600-1).jpg"],
-["Paulo escrevendo suas cartas","Valentin de Boulogne",960,707,"Valentin_de_Boulogne_-_Saint_Paul_Writing_His_Epistles_-_BF.1991.4_-_Museum_of_Fine_Arts.jpg"],
-["O apóstolo Tiago","Peter Paul Rubens",727,960,"Rubens_apostel_jakobus_mindere_grt.jpg"],
-["João e Pedro, de Os quatro apóstolos","Albrecht Dürer",336,960,"Albrecht_D%C3%BCrer_-_The_Four_Apostles,_Saints_John_and_Peter.jpg"],
-["As planícies do céu","John Martin",960,615,"John_Martin_-_The_Plains_of_Heaven_-_Google_Art_Project.jpg","Nuvens no céu"]];
+// [o que a foto mostra, autor, largura, altura, página de origem, licença, página da licença, título do vídeo (Mixkit) se houver]
+const M=[["Nascer do sol visto do espaço","NASA",1080,718,"https://commons.wikimedia.org/wiki/File:ISS-43_Sunrise_from_orbit.jpg","Domínio público","","Via Láctea sobre as montanhas"],
+["Serpente verde em um galho","",1024,684,"https://www.rawpixel.com/image/3305638/free-photo-image-tropical-rainforest-animal","CC0","https://creativecommons.org/publicdomain/zero/1.0/"],
+["Arco-íris depois da chuva","BLMArizona",1080,810,"https://commons.wikimedia.org/wiki/File:Rainbow_over_the_Agua_Fria_National_Monument_(53919713115).jpg","Domínio público","","Nuvens de tempestade"],
+["Tenda beduína no deserto da Síria","yeowatzup",1080,722,"https://commons.wikimedia.org/wiki/File:Bedouin_Tent,_Syrian_Desert_(5079932783).jpg","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","Camelos no deserto"],
+["Noite estrelada no deserto","Mixkit",1080,608,"https://mixkit.co/free-stock-video/starry-night-in-the-desert-46119/","Mixkit Free","https://mixkit.co/license/"],
+["Pirâmides do Egito","",1024,684,"https://www.rawpixel.com/image/6038264/pyramid-desert-free-public-domain-cc0-photo","CC0","https://creativecommons.org/publicdomain/zero/1.0/"],
+["Montanhas à beira do Mar Vermelho, em Nuweiba","Vyacheslav Argenberg",1080,720,"https://commons.wikimedia.org/wiki/File:Nuweiba,_Mountains,_Red_Sea,_Sinai,_Egypt.jpg","CC BY 4.0","https://creativecommons.org/licenses/by/4.0"],
+["Jebel Musa, o tradicional monte Sinai","Mohammed Moussa",1080,724,"https://commons.wikimedia.org/wiki/File:%D8%AC%D8%A8%D9%84_%D9%85%D9%88%D8%B3%D9%89.jpg","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0"],
+["Deserto do Neguebe","",1024,684,"https://www.rawpixel.com/image/3300973/free-photo-image-asphalt-building-butte","CC0","https://creativecommons.org/publicdomain/zero/1.0/","Dunas do deserto"],
+["Torre antiga nas ruínas de Jericó","Reinhard Dietrich",1080,810,"https://commons.wikimedia.org/wiki/File:Tower_of_Jericho.jpg","Domínio público",""],
+["Campo de trigo maduro","Dominik Bartsch",1080,720,"https://commons.wikimedia.org/wiki/File:Weizenfeld_(5915377326)_(2).jpg","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","Trigo ao vento"],
+["Lâmpada de azeite feita de barro","Davidbena",1080,720,"https://commons.wikimedia.org/wiki/File:Ner_005.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0"],
+["Pastor com suas ovelhas","בשיר שיך יוסף",1080,712,"https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_16624_The_Shepherd.jpg","CC BY 2.5","https://creativecommons.org/licenses/by/2.5"],
+["Mãos tocando harpa","",1024,686,"https://www.rawpixel.com/image/6039827/photo-image-public-domain-free-musical","CC0","https://creativecommons.org/publicdomain/zero/1.0/","Ovelhas no campo"],
+["Maquete do segundo templo de Jerusalém","Daniel Case",1080,860,"https://commons.wikimedia.org/wiki/File:Second_Temple_in_model_Jerusalem_at_Israel_Museum.jpg","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0"],
+["Raio em uma tempestade","",1024,684,"https://www.rawpixel.com/image/8752603/photo-image-clouds-public-domain-lightning","CC0","https://creativecommons.org/publicdomain/zero/1.0/","Noite estrelada no deserto"],
+["Fogo aceso na noite","Sandis Helvigs",960,686,"https://stocksnap.io/photo/fire-flame-1UUSUC3BWM","CC0","https://creativecommons.org/publicdomain/zero/1.0/"],
+["O Grande Rolo de Isaías, de Qumran","",1080,622,"https://commons.wikimedia.org/wiki/File:The_Great_Isaiah_Scroll_MS_A_(1QIsa)_-_Google_Art_Project-x4-y0.jpg","Domínio público",""],
+["Baleia-jubarte saltando no mar","Giles Laurent",1080,720,"https://commons.wikimedia.org/wiki/File:001_Humpback_whale_breaching_in_Ballena_Marine_National_Park_Photo_by_Giles_Laurent.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","Luz no fundo do mar"],
+["Leão da Via Processional da Babilônia","",1080,658,"https://commons.wikimedia.org/wiki/File:Processional_Way,_Babylon_-_Google_Art_Project.jpg","Domínio público",""],
+["Muralhas da Cidade Velha de Jerusalém","Pudelek",1080,706,"https://commons.wikimedia.org/wiki/File:Old_City_Walls_and_Tower_of_David_in_Jerusalem_(2019)_01.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0"],
+["Rolo da Torá aberto","Lawrie Cate",1080,810,"https://commons.wikimedia.org/wiki/File:Open_Torah_scroll.jpg","CC BY 2.0","https://creativecommons.org/licenses/by/2.0"],
+["Igreja da Natividade, em Belém","Neil Ward",1080,718,"https://commons.wikimedia.org/wiki/File:Church_of_the_Nativity_(7703592746).jpg","CC BY 2.0","https://creativecommons.org/licenses/by/2.0"],
+["Rio Jordão em Qasr el-Yahud","Bukvoed",1080,810,"https://commons.wikimedia.org/wiki/File:Qasr-el-Yahud-098.jpg","CC BY 4.0","https://creativecommons.org/licenses/by/4.0"],
+["Nascer do sol no mar da Galileia","Grant Barclay",1080,580,"https://commons.wikimedia.org/wiki/File:Israel_Sunrise_over_Sea_of_Galilee_(16037234180).jpg","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","Lago ao entardecer"],
+["Campos junto ao mar da Galileia","Obendorf",1080,810,"https://commons.wikimedia.org/wiki/File:View_of_the_Sea_of_Galilee_from_the_Mount_of_the_Beatitudes.jpg","CC0","https://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+["Cruz ao nascer do sol","Aaron Burden",1080,810,"https://commons.wikimedia.org/wiki/File:A_silhouette_of_a_cross_at_sunrise_by_Aaron_Burden_(Unsplash).jpg","CC0","https://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+["Túmulo do Jardim, em Jerusalém","Bukvoed",1080,720,"https://commons.wikimedia.org/wiki/File:Jerusalem-Garden-Tomb-KTM-1266.jpg","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","Nascer do sol"],
+["Chamas de fogo","Free Nature Stock",960,640,"https://stocksnap.io/photo/fire-flames-PT4IKUXTIA","CC0","https://creativecommons.org/publicdomain/zero/1.0/","Chamas de fogo"],
+["Estrada romana antiga na Síria","Bernard Gagnon",1080,768,"https://commons.wikimedia.org/wiki/File:Ancient_Roman_road_of_Tall_Aqibrin.jpg","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0"],
+["Papiro antigo com carta de Paulo","",1080,762,"https://commons.wikimedia.org/wiki/File:Bifolio_from_Paul%27s_Letter_to_the_Romans,_the_end_of_Paul%27s_Letter_to_the_Philippians_and_the_beginning_of_Paul%27s_Letter_to_the_Colossians.jpg","Domínio público",""],
+["Maquete do tabernáculo","Ovedc",1080,608,"https://commons.wikimedia.org/wiki/File:By_Ovedc_Elef-Milim_in_Tel_Shilo_08.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0"],
+["Redes de pesca","",1024,684,"https://www.rawpixel.com/image/6037770/photo-image-public-domain-free","CC0","https://creativecommons.org/publicdomain/zero/1.0/"],
+["Pôr do sol na ilha de Patmos","Yiannis Theologos Michellis",1080,718,"https://commons.wikimedia.org/wiki/File:Patmos_Hohlakas_Sunset_(_IMG_3967_)_(7919901136).jpg","CC0","https://creativecommons.org/publicdomain/zero/1.0/deed.en","Nuvens no céu"]];
 const S=AT.map(s=>({...s,nt:0})).concat(NT.map(s=>({...s,nt:1}))),N=S.length,KEY="jornada-biblia-v3";
 const ok=v=>v&&Number.isInteger(v.cur)&&v.cur>=0&&v.cur<N&&Array.isArray(v.done)&&v.done.every(n=>Number.isInteger(n)&&n>=0&&n<N);
 let st={cur:0,done:[]};
@@ -214,29 +280,89 @@ if(ok(h?.data))st=h.data;
 h?.snapshot?.(()=>st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
+{ // fundo: o vídeo das nuvens avança com a rolagem. Com menos movimento ou economia de dados, fica só a foto
+const N=80,cv=$("ceu"),cx=cv.getContext("2d",{alpha:false}),mq=matchMedia("(prefers-reduced-motion: reduce)"),q=[];
+let pos=0,alvo=0,roda=false,ligado=false;
+const pronto=k=>{for(let d=0;d<N;d++){if(q[k-d]?.ok)return q[k-d];if(q[k+d]?.ok)return q[k+d]}};
+const pinta=()=>{const a=Math.floor(pos),f=pos-a,i1=pronto(a),i2=q[a+1]?.ok&&q[a]?.ok?q[a+1]:null;if(!i1)return;
+  const W=cv.width,H=cv.height,e=Math.max(W/1280,H/720),w=1280*e,h=720*e,x=(W-w)/2,y=(H-h)/2;
+  cx.globalAlpha=1;cx.drawImage(i1,x,y,w,h);if(i2&&f>.01){cx.globalAlpha=f;cx.drawImage(i2,x,y,w,h)}};
+const passo=()=>{const d=alvo-pos;if(Math.abs(d)<.01){pos=alvo;roda=false}else{pos+=d*.14;requestAnimationFrame(passo)}pinta()};
+const rola=()=>{const m=document.documentElement.scrollHeight-innerHeight;alvo=m>0?Math.max(0,Math.min(1,scrollY/m))*(N-1):0;if(ligado&&!roda){roda=true;requestAnimationFrame(passo)}};
+const mede=()=>{const e=Math.min(1,1280/cv.clientWidth);cv.width=Math.round(cv.clientWidth*e);cv.height=Math.round(cv.clientHeight*e);pinta();rola()};
+const carrega=async()=>{ // primeiro 1 quadro a cada 8, depois os do meio, para a rolagem funcionar logo
+  const ordem=[...new Set([8,4,2,1].flatMap(s=>Array.from({length:Math.ceil(N/s)},(_,i)=>i*s)))];
+  const fila=async()=>{for(let k;(k=ordem.shift())!==undefined;){const im=new Image();im.src="/midia/fundo/"+String(k+1).padStart(2,"0")+".webp";q[k]=im;try{await im.decode();im.ok=true;if(!roda)pinta()}catch(e){}}};
+  await Promise.all([fila(),fila(),fila(),fila()])};
+const liga=()=>{const pode=!mq.matches&&!navigator.connection?.saveData;cv.hidden=!pode;if(pode&&!ligado){ligado=true;new ResizeObserver(mede).observe(cv);addEventListener("scroll",rola,{passive:true});carrega()}};
+mq.addEventListener("change",liga);liga();
+}
 const svg=$("map"),fig=$("fig");
 const colOf=s=>s.nt?"var(--nt)":"var(--at)";
 
 function draw(){
-  const W=fig.clientWidth||320,cols=W<520?4:W<900?6:8,rows=Math.ceil(N/cols),rowH=W<520?92:104,H=rows*rowH+16;
+  const W=fig.clientWidth||320,cols=W<520?4:W<900?6:8,rows=Math.ceil(N/cols),rowH=W<520?104:118,H=rows*rowH+20;
   fig.style.height=H+"px";
   const mx=W<520?32:48,step=(W-2*mx)/(cols-1);
-  const pts=S.map((s,i)=>{const r=Math.floor(i/cols),c=i%cols,cc=r%2?cols-1-c:c;return{x:mx+cc*step,y:28+r*rowH}});
+  const pts=S.map((s,i)=>{const r=Math.floor(i/cols),c=i%cols,cc=r%2?cols-1-c:c;return{x:mx+cc*step,y:34+r*rowH}});
   let d=`M${pts[0].x},${pts[0].y}`;
   for(let i=1;i<N;i++){const a=pts[i-1],b=pts[i];if(a.y===b.y)d+=` L${b.x},${b.y}`;else{const k=rowH/2,sg=a.x>W/2?1:-1;d+=` C${a.x+sg*k},${a.y} ${b.x+sg*k},${b.y} ${b.x},${b.y}`}}
-  const r=W<520?15:18;
-  let g=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>`;
+  const r=W<520?19:23;
+  const bola=(id,c1,c2,c3)=>`<radialGradient id="${id}" cx=".36" cy=".26" r=".85"><stop offset="0" stop-color="${c1}"/><stop offset=".5" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></radialGradient>`;
+  let g="<defs>"+bola("f0","#4a5a34","#202b1c","#10170f")+bola("f1","#46568f","#1c2648","#0e1430")+bola("d0","#d9f0b4","#9bbb6e","#6c8c43")+bola("d1","#d5deff","#8fa9ff","#5873d0")+'<radialGradient id="som"><stop offset="0" stop-opacity=".6"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>';
+  const faixa=(dy,cor,w)=>`<path d="${d}" transform="translate(0 ${dy})" fill="none" stroke="${cor}" stroke-width="${w}" stroke-linecap="round"/>`;
+  g+='<g class="rua">'+faixa(15,"rgba(0,0,0,.35)",15)+faixa(9,"#1a2136",13)+faixa(4,"#4a5675",13)+faixa(1.5,"rgba(255,255,255,.16)",3)+"</g>";
   g+=pts.map((p,i)=>{
-    const s=S[i],col=colOf(s),dn=st.done.includes(i),c=i===st.cur;
-    return `<g class="stop" tabindex="0" role="button" data-i="${i}" aria-label="${i+1}. ${s.t}${dn?", concluída":""}">
-      ${c?`<circle cx="${p.x}" cy="${p.y}" r="${r+7}" fill="none" stroke="var(--gold)" stroke-width="3"/>`:""}
-      <circle class="o" cx="${p.x}" cy="${p.y}" r="${r}" fill="${dn?col:"var(--bg)"}" stroke="${col}" stroke-width="3"/>
-      <text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="${dn?"var(--bg)":col}" style="stroke:none">${i+1}</text>
-      <text x="${p.x}" y="${p.y+r+21}" text-anchor="middle" font-size="${W<520?13:14}" font-weight="${c?700:500}" fill="${c?"var(--ink)":"var(--soft)"}">${s.l}</text>
+    const s=S[i],col=colOf(s),dn=st.done.includes(i),c=i===st.cur,lado=s.nt?"#33458c":"#48632a",z=[1,1.28,.78,1.14,.88][i%5];
+    let pilha="";for(let k=6;k>=1;k--)pilha+=`<circle class="ly" style="--t:${k}" cx="${p.x}" cy="${p.y}" r="${r}" fill="${lado}"/>`;
+    return `<g class="stop" tabindex="0" role="button" data-i="${i}" aria-label="${i+1}. ${s.t}${dn?", concluída":""}"${c?' aria-current="step"':""}>
+      <g class="ob" style="--d:${z}">
+      <ellipse class="ly" style="--t:11" cx="${p.x}" cy="${p.y+4}" rx="${r+8}" ry="${r+3}" fill="url(#som)"/>
+      <g class="lift">${pilha}
+      ${c?`<circle cx="${p.x}" cy="${p.y}" r="${r+6}" fill="none" stroke="var(--gold)" stroke-width="4"/>`:""}
+      <circle class="o" cx="${p.x}" cy="${p.y}" r="${r-1}" fill="url(#${dn?"d":"f"}${s.nt})" stroke="${col}" stroke-width="2.5"/>
+      <ellipse cx="${p.x-r*.22}" cy="${p.y-r*.5}" rx="${r*.46}" ry="${r*.22}" fill="#fff" opacity="${dn?.5:.22}"/>
+      <text x="${p.x}" y="${p.y+6}" text-anchor="middle" font-size="${W<520?16:18}" font-weight="700" fill="${dn?"#0c1120":"#fff"}" style="stroke:none">${i+1}</text></g>
+      <text x="${p.x}" y="${p.y+r+31}" text-anchor="middle" font-size="${W<520?14:15}" font-weight="${c?700:500}" fill="${c?"var(--ink)":"var(--soft)"}">${s.l}</text></g>
     </g>`}).join("");
   svg.innerHTML=g;
 }
 const ro=new ResizeObserver(draw);ro.observe(fig);
+{ // parallax: cada camada anda numa velocidade; o laço para quando o movimento assenta
+const raiz=document.documentElement,mq=matchMedia("(prefers-reduced-motion: reduce)"),lim=n=>Math.max(-1,Math.min(1,n));
+const alvo={x:0,y:0,s:0},at={x:0,y:0,s:0};let rodando=false,base=null;
+const passo=()=>{let mexe=false;for(const k in at){const f=alvo[k]-at[k];if(Math.abs(f)>.002){at[k]+=f*.12;mexe=true}else at[k]=alvo[k]}
+  raiz.style.setProperty("--px",at.x.toFixed(3));raiz.style.setProperty("--py",at.y.toFixed(3));svg.style.setProperty("--sy",at.s.toFixed(3));
+  if(mexe)requestAnimationFrame(passo);else rodando=false};
+const vai=()=>{if(mq.matches)Object.assign(alvo,{x:0,y:0,s:0});if(!rodando){rodando=true;requestAnimationFrame(passo)}};
+addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;alvo.x=lim(e.clientX/innerWidth*2-1);alvo.y=lim(e.clientY/innerHeight*2-1);vai()},{passive:true});
+addEventListener("deviceorientation",e=>{if(e.gamma==null||e.beta==null)return;base??={g:e.gamma,b:e.beta};base.g+=(e.gamma-base.g)*.01;base.b+=(e.beta-base.b)*.01;alvo.x=lim((e.gamma-base.g)/18);alvo.y=lim((e.beta-base.b)/18);vai()});
+const rola=()=>{const q=fig.getBoundingClientRect();alvo.s=lim((q.top+q.height/2-innerHeight/2)/innerHeight);if(matchMedia("(hover: none)").matches&&!base)alvo.y=alvo.s;vai()};
+addEventListener("scroll",rola,{passive:true});mq.addEventListener("change",vai);rola();
+}
+{ // guia de oração: [título, explicação, exemplo do que dizer, passagens]
+const P=[
+["Orar é falar com Deus","Você não precisa de palavras bonitas nem de um lugar especial. Orar é conversar com Deus com sinceridade, como um filho fala com o pai. Vamos juntos, um passo de cada vez.","“Deus, eu quero aprender a falar contigo.”",["Lucas 11:1","Jeremias 33:3"]],
+["Separe um momento","Jesus ensinou a entrar no quarto, fechar a porta e orar ao Pai em segredo. Escolha um lugar calmo e deixe o celular em silêncio. Você pode ficar de joelhos, sentado ou em pé.","“Pai, estou aqui. Quero passar este tempo contigo.”",["Mateus 6:6","Marcos 1:35"]],
+["Comece agradecendo","Antes de pedir, lembre quem Deus é e o que Ele já fez. Agradeça por coisas simples do seu dia: a vida, a família, o alimento.","“Obrigado, Senhor, por mais um dia e por cuidar de mim.”",["Salmo 100:4","1 Tessalonicenses 5:18"]],
+["Seja sincero e peça perdão","Conte a Deus onde você errou, sem esconder nada. A Bíblia diz que, se confessamos os nossos pecados, Ele é fiel e justo para nos perdoar.","“Senhor, eu errei nisto. Me perdoa e me ajuda a mudar.”",["1 João 1:9","Salmo 51"]],
+["Faça os seus pedidos","Fale do que preocupa você, seja grande ou pequeno. Depois, ore também por outras pessoas: a família, os amigos, quem está sofrendo.","“Pai, estou preocupado com isto. Me ajuda. E cuida também de quem eu amo.”",["Filipenses 4:6–7","1 Timóteo 2:1"]],
+["Confie e fique em silêncio","Deus nem sempre responde do jeito ou na hora que esperamos. O próprio Jesus orou pedindo que fosse feita a vontade do Pai. Fique um momento em silêncio e leia um trecho da Bíblia.","“Que seja feita a tua vontade, e não a minha.”",["Mateus 26:39","Salmo 46:10"]],
+["Termine em nome de Jesus","Jesus ensinou os discípulos a pedir em seu nome. “Amém” quer dizer “assim seja”. Faltaram palavras? Romanos 8:26 diz que o Espírito nos ajuda quando não sabemos orar.","“Eu oro em nome de Jesus. Amém.”",["João 14:13","Romanos 8:26"]],
+["O Pai Nosso","Quando ensinou os discípulos a orar, Jesus deixou este modelo. Leia devagar, pensando em cada frase.","Pai nosso, que estás nos céus,\nsantificado seja o teu nome.\nVenha o teu reino.\nSeja feita a tua vontade,\nassim na terra como no céu.\nO pão nosso de cada dia nos dá hoje.\nPerdoa as nossas ofensas,\nassim como nós perdoamos a quem nos tem ofendido.\nE não nos deixes cair em tentação,\nmas livra-nos do mal. Amém.",["Mateus 6:9–13","Lucas 11:2–4"]]];
+const g=$("guia");let n=0;
+const mostra=foco=>{const [a,b,c,d]=P[n];$("gPasso").textContent="Aprenda a orar · "+(n+1)+" de "+P.length;$("gTit").textContent=a;$("gTxt").textContent=b;$("gFala").textContent=c;
+  $("gRefs").replaceChildren(...d.map(x=>{const l=document.createElement("li");l.textContent=x;return l}));
+  $("gAnt").disabled=n===0;$("gProx").textContent=n===0?"Vamos começar":n===P.length-1?"Concluir":"Próximo passo";g.scrollTop=0;if(foco)$("gTit").focus({preventScroll:true})};
+$("orar").onclick=()=>{n=0;mostra();g.showModal();$("gTit").focus()};
+$("gX").onclick=()=>g.close();$("gAnt").onclick=()=>{n--;mostra(true)};
+$("gProx").onclick=()=>{if(n===P.length-1)g.close();else{n++;mostra(true)}};
+g.addEventListener("click",e=>{if(e.target===g)g.close()});
+}
+{ // botões do mapa: levam à próxima parada por fazer de cada testamento, ou à parada atual
+const irPara=nt=>{const l=S.map((s,i)=>i).filter(i=>S[i].nt===nt);go(l.find(i=>!st.done.includes(i))??l[0],true)};
+$("irAT").onclick=()=>irPara(0);$("irNT").onclick=()=>irPara(1);$("irAtual").onclick=()=>go(st.cur,true);
+}
 svg.addEventListener("click",e=>{const g=e.target.closest(".stop");if(g)go(+g.dataset.i,true)});
 svg.addEventListener("keydown",e=>{const g=e.target.closest(".stop");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go(+g.dataset.i,true)}});
 
@@ -249,10 +375,11 @@ $("picImg").onerror=()=>{$("pic").hidden=true};
 vid.onerror=()=>{if(vid.getAttribute("src"))$("vid").hidden=true};
 function mostraMidia(i){
   if(midia===i)return;midia=i;
-  const [t,a,w,h,arq,vt]=M[i],id=String(i+1).padStart(2,"0"),im=$("picImg");
-  $("pic").hidden=false;im.width=w;im.height=h;im.alt="Obra: "+t+", de "+a;im.src="/midia/"+id+".webp";
-  const l=document.createElement("a");l.href="https://commons.wikimedia.org/wiki/File:"+arq;l.target="_blank";l.rel="noopener noreferrer";l.textContent=t;
-  $("picCap").replaceChildren(l,", de "+a);
+  const [t,a,w,h,origem,lic,licUrl,vt]=M[i],id=String(i+1).padStart(2,"0"),im=$("picImg");
+  $("pic").hidden=false;im.width=w;im.height=h;im.alt="Foto: "+t;im.src="/midia/"+id+".webp";
+  const elo=(txt,url)=>{const l=document.createElement("a");l.href=url;l.target="_blank";l.rel="noopener noreferrer";l.textContent=txt;return l};
+  const cred=document.createElement("small");cred.append("Foto: ",elo(a||"origem",origem)," · ",licUrl?elo(lic,licUrl):lic);
+  $("picCap").replaceChildren(t,document.createElement("br"),cred);
   vid.pause();
   if(vt){vid.poster="/midia/"+id+"-capa.webp";vid.src="/midia/"+id+".mp4";vid.setAttribute("aria-label","Vídeo ilustrativo sem som: "+vt);$("vidCap").textContent="Vídeo ilustrativo, sem som: "+vt;$("vid").hidden=false;toca.unobserve(vid);toca.observe(vid)}
   else{$("vid").hidden=true;vid.removeAttribute("src");vid.removeAttribute("poster");vid.load()}
@@ -291,7 +418,7 @@ $("opts").addEventListener("click",e=>{
     $("fb").textContent="Ainda não. Releia o resumo e tente de novo.";
   }
 });
-function go(i,scroll){st.cur=Math.max(0,Math.min(N-1,i));save();render();if(scroll)$("story").scrollIntoView({behavior:"smooth",block:"start"})}
+function go(i,scroll){st.cur=Math.max(0,Math.min(N-1,i));save();render();if(scroll)$("story").scrollIntoView({behavior:calmo.matches?"auto":"smooth",block:"start"})}
 $("prev").onclick=()=>go(st.cur-1);
 $("next").onclick=()=>go(st.cur+1);
 let armed=false;

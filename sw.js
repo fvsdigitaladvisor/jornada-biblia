@@ -1,6 +1,6 @@
-const V="jornada-v3";
-const CORE=["/","/manifest.webmanifest","/icon-192.png","/icon-512.png","/apple-touch-icon.png","/favicon.png","/fvs-trava.js"];
-// As 34 pinturas ficam guardadas para uso sem internet. Se alguma falhar, o app instala mesmo assim.
+const V="jornada-v4";
+const CORE=["/","/manifest.webmanifest","/icon-192.png","/icon-512.png","/apple-touch-icon.png","/favicon.png","/fvs-trava.js","/midia/fundo/01.webp"];
+// As 34 fotos ficam guardadas para uso sem internet. Se alguma falhar, o app instala mesmo assim.
 const IMG=Array.from({length:34},(_,i)=>"/midia/"+String(i+1).padStart(2,"0")+".webp");
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>Promise.allSettled(IMG.map(u=>c.add(u))))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

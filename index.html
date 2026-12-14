@@ -126,15 +126,32 @@ html{background:#0c1120}body{background:transparent}
 .orar{margin-top:18px;min-height:52px;padding:12px 22px;border:0;border-radius:14px;cursor:pointer;font:700 19px "Alegreya Sans",sans-serif;color:#1b1406;background:linear-gradient(#ffdc8a,#e3a93a);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 5px 0 #7d5712,0 0 26px rgba(255,196,84,.55);transition:transform .1s,box-shadow .1s}
 .orar:active{transform:translateY(4px);box-shadow:0 1px 0 #7d5712,0 0 18px rgba(255,196,84,.6)}
 .orar:focus-visible,.guia button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.guia{--c:#ffc95c;box-sizing:border-box;width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px 24px 30px;border:2px solid var(--c);border-radius:18px;color:var(--ink);background:linear-gradient(160deg,#1d2338,#0a0f1e 70%);box-shadow:0 0 6px var(--c),0 0 30px rgba(255,201,92,.45),inset 0 0 22px rgba(255,201,92,.14)}
+/* O diálogo é a "sala" (perspectiva e rolagem); .carta é a placa grossa que inclina, com cada parte em uma altura */
+.guia{--c:#ffc95c;box-sizing:border-box;width:min(700px,100vw);max-width:100vw;max-height:100dvh;overflow:hidden auto;padding:44px 48px 64px;border:0;color:var(--ink);background:none;perspective:900px}
+.carta{position:relative;transform-style:preserve-3d;padding:28px 30px 34px 44px;border:2px solid var(--c);border-radius:20px;background:linear-gradient(160deg,#232b47,#0a0f1e 75%);box-shadow:0 0 6px var(--c),0 0 34px rgba(255,201,92,.45),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 24px rgba(255,201,92,.14);
+  transform:rotateX(calc(5deg + var(--py,0)*-7deg)) rotateY(calc(-9deg + var(--px,0)*13deg));animation:carta .7s cubic-bezier(.2,.9,.3,1.1)}
+.carta .lado{position:absolute;inset:-2px;border-radius:20px;background:#9a6f26;transform:translate3d(calc(var(--z)*(-2.6px + var(--px,0)*2px)),calc(var(--z)*(4px + var(--py,0)*-1.2px)),calc(var(--z)*-1px));pointer-events:none}
+.carta .lado:last-of-type{background:#4a3411;box-shadow:0 34px 60px 8px rgba(0,0,0,.75)}
+@keyframes carta{from{opacity:0;transform:rotateX(28deg) rotateY(-50deg) translateZ(-260px)}}
+.carta.vira{animation:vira .5s ease-out}
+@keyframes vira{from{transform:rotateX(6deg) rotateY(38deg) translateZ(-90px)}}
+.carta .topo{transform:translateZ(30px);transform-style:preserve-3d}
+.carta h2{transform:translateZ(48px);text-shadow:0 1px 0 #c9b98f,0 2px 0 #9c8a5c,0 3px 0 #6d5e3a,0 8px 14px rgba(0,0,0,.7)}
+.carta #gTxt{transform:translateZ(24px)}
+.carta .refs{transform:translateZ(28px)}
+.carta .nav{transform:translateZ(42px);gap:14px}
 .guia::backdrop{background:rgba(4,6,12,.8)}
 .guia .topo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .guia .era{margin-top:8px}
 .guia h2{margin:0 0 12px;font-size:clamp(28px,5vw,36px)}
 .guia p{margin:0 0 14px}
-.guia .fechar{flex:none;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#1a2238;color:var(--ink);font-size:18px;cursor:pointer}
-.guia blockquote{margin:0 0 14px;padding:14px 16px;border-left:4px solid var(--c);border-radius:0 12px 12px 0;background:rgba(255,201,92,.1);font:700 20px/1.4 Alegreya,serif;white-space:pre-line}
-.guia .refs{margin:0 0 22px}
+.guia .fechar{flex:none;width:46px;height:46px;border-radius:12px;border:1.5px solid rgba(255,201,92,.5);background:linear-gradient(#2d3756,#161e35);color:#fff;font-size:18px;cursor:pointer;transform:translateZ(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 5px 0 #070b17,0 10px 14px rgba(0,0,0,.5);transition:transform .1s,box-shadow .1s}
+.guia .fechar:active{transform:translateZ(20px) translateY(4px);box-shadow:0 1px 0 #070b17}
+.guia blockquote{margin:0 0 24px;padding:16px 18px;border:1.5px solid rgba(255,201,92,.55);border-left:5px solid var(--c);border-radius:12px;background:linear-gradient(#4a4232,#2c2a2e);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 7px 0 #15120c,0 18px 24px rgba(0,0,0,.55),0 0 18px rgba(255,201,92,.2);transform:translateZ(38px);font:700 20px/1.4 Alegreya,serif;white-space:pre-line}
+.guia .refs li{background:linear-gradient(#2b3450,#161e35);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 0 #070b17,0 8px 12px rgba(0,0,0,.45)}
+.guia .refs{margin:0 0 26px}
+@media(max-width:560px){.guia{padding:30px 24px 52px}.carta{padding:22px 18px 28px 28px;transform:rotateX(calc(5deg + var(--py,0)*-5deg)) rotateY(calc(-6deg + var(--px,0)*9deg))}}
+@media(prefers-reduced-motion:reduce){.carta{animation:none!important;transform:rotateX(3deg) rotateY(-6deg)}}
 header p,.prog small,footer{text-shadow:0 1px 4px rgba(0,0,0,.7)}
 @media(max-width:760px){.story .wrap{grid-template-columns:minmax(0,1fr)}.bar{width:120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -182,14 +199,15 @@ header p,.prog small,footer{text-shadow:0 1px 4px rgba(0,0,0,.7)}
   </div>
 </div></section>
 
-<dialog class="guia" id="guia" aria-labelledby="gTit">
+<dialog class="guia" id="guia" aria-labelledby="gTit"><div class="carta" id="gCarta">
+  <span class="lado" style="--z:1" aria-hidden="true"></span><span class="lado" style="--z:2" aria-hidden="true"></span><span class="lado" style="--z:3" aria-hidden="true"></span><span class="lado" style="--z:4" aria-hidden="true"></span><span class="lado" style="--z:5" aria-hidden="true"></span>
   <div class="topo"><p class="era" id="gPasso" aria-live="polite"></p><button type="button" class="fechar" id="gX" aria-label="Fechar">✕</button></div>
   <h2 id="gTit" tabindex="-1"></h2>
   <p id="gTxt"></p>
   <blockquote id="gFala"></blockquote>
   <ul class="refs" id="gRefs"></ul>
   <div class="nav"><button type="button" class="btn ghost" id="gAnt">Voltar</button><button type="button" class="btn" id="gProx">Próximo passo</button></div>
-</dialog>
+</div></dialog>
 
 <footer class="band"><div class="wrap">
   <span>Seu progresso fica salvo só neste aparelho. Nenhum dado é enviado.<br>Fotos ilustrativas de bancos livres, redimensionadas, com crédito em cada parada. Vídeos do Mixkit.</span>
@@ -353,7 +371,7 @@ const P=[
 const g=$("guia");let n=0;
 const mostra=foco=>{const [a,b,c,d]=P[n];$("gPasso").textContent="Aprenda a orar · "+(n+1)+" de "+P.length;$("gTit").textContent=a;$("gTxt").textContent=b;$("gFala").textContent=c;
   $("gRefs").replaceChildren(...d.map(x=>{const l=document.createElement("li");l.textContent=x;return l}));
-  $("gAnt").disabled=n===0;$("gProx").textContent=n===0?"Vamos começar":n===P.length-1?"Concluir":"Próximo passo";g.scrollTop=0;if(foco)$("gTit").focus({preventScroll:true})};
+  $("gAnt").disabled=n===0;$("gProx").textContent=n===0?"Vamos começar":n===P.length-1?"Concluir":"Próximo passo";g.scrollTop=0;const k=$("gCarta");k.classList.remove("vira");if(foco){void k.offsetWidth;k.classList.add("vira");$("gTit").focus({preventScroll:true})}};
 $("orar").onclick=()=>{n=0;mostra();g.showModal();$("gTit").focus()};
 $("gX").onclick=()=>g.close();$("gAnt").onclick=()=>{n--;mostra(true)};
 $("gProx").onclick=()=>{if(n===P.length-1)g.close();else{n++;mostra(true)}};

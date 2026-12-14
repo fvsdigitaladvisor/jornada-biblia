@@ -152,6 +152,17 @@ html{background:#0c1120}body{background:transparent}
 .guia .refs{margin:0 0 26px}
 @media(max-width:560px){.guia{padding:30px 24px 52px}.carta{padding:22px 18px 28px 28px;transform:rotateX(calc(5deg + var(--py,0)*-5deg)) rotateY(calc(-6deg + var(--px,0)*9deg))}}
 @media(prefers-reduced-motion:reduce){.carta{animation:none!important;transform:rotateX(3deg) rotateY(-6deg)}}
+/* Logomarca no lugar do título */
+.topo-app{display:flex;align-items:center;gap:20px 36px}
+.topo-app h1{flex:none;line-height:0}
+.topo-app h1 img{width:clamp(230px,23vw,290px);height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+@media(max-width:700px){.topo-app{flex-direction:column;align-items:flex-start}.topo-app h1{align-self:center}header .wrap>.topo-app{width:100%}}
+/* Máquina de escrever: o texto inteiro já ocupa o seu lugar; as letras só aparecem uma a uma */
+.maq .falta{opacity:0}
+.maq .cursor{position:relative}
+.maq .cursor::after{content:"";position:absolute;left:2px;bottom:-.12em;width:.09em;min-width:2px;height:1em;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.maq .pisca::after{animation:pisca .5s steps(1) 6 forwards}
+@keyframes pisca{50%{opacity:0}to{opacity:0}}
 header p,.prog small,footer{text-shadow:0 1px 4px rgba(0,0,0,.7)}
 @media(max-width:760px){.story .wrap{grid-template-columns:minmax(0,1fr)}.bar{width:120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -160,10 +171,10 @@ header p,.prog small,footer{text-shadow:0 1px 4px rgba(0,0,0,.7)}
 <div class="ceu" aria-hidden="true"><canvas id="ceu"></canvas></div>
 
 <header class="band"><div class="wrap">
-  <div>
-    <h1>A história da Bíblia</h1>
-    <p>Do Gênesis ao Apocalipse em 34 paradas. Cada resumo segue o que o texto bíblico diz, com a passagem para você ler na sua Bíblia.</p>
-    <button type="button" class="orar" id="orar" aria-haspopup="dialog">Aprenda a orar</button>
+  <div class="topo-app">
+    <h1><img src="/midia/logo.webp" alt="A história da Bíblia, FVS.ARTS.IA" width="720" height="720" fetchpriority="high"></h1>
+    <div><p class="maq">Do Gênesis ao Apocalipse em 34 paradas. Cada resumo segue o que o texto bíblico diz, com a passagem para você ler na sua Bíblia.</p>
+    <button type="button" class="orar" id="orar" aria-haspopup="dialog">Aprenda a orar</button></div>
   </div>
   <div class="prog" aria-live="polite">
     <div><b id="done">0/34</b></div>
@@ -357,6 +368,17 @@ addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;alvo.x=lim(
 addEventListener("deviceorientation",e=>{if(e.gamma==null||e.beta==null)return;base??={g:e.gamma,b:e.beta};base.g+=(e.gamma-base.g)*.01;base.b+=(e.beta-base.b)*.01;alvo.x=lim((e.gamma-base.g)/18);alvo.y=lim((e.beta-base.b)/18);vai()});
 const rola=()=>{const q=fig.getBoundingClientRect();alvo.s=lim((q.top+q.height/2-innerHeight/2)/innerHeight);if(matchMedia("(hover: none)").matches&&!base)alvo.y=alvo.s;vai()};
 addEventListener("scroll",rola,{passive:true});mq.addEventListener("change",vai);rola();
+}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){ // texto do topo em máquina de escrever
+const cria=c=>{const s=document.createElement("span");s.className=c;return s};
+const partes=[...document.querySelectorAll(".maq")].map(el=>{const txt=el.textContent,ja=cria("ja"),cur=cria("cursor"),falta=cria("falta");falta.textContent=txt;el.replaceChildren(ja,falta);return {el,txt,ja,cur,falta,ms:32}});
+const escreve=k=>{const p=partes[k];if(!p)return;p.ja.after(p.cur);let n=0;
+  const tecla=()=>{n++;p.ja.textContent=p.txt.slice(0,n);p.falta.textContent=p.txt.slice(n);
+    if(n<p.txt.length)setTimeout(tecla,p.ms*(/[.,]/.test(p.txt[n-1])?7:.6+Math.random()*.8));
+    else if(partes[k+1])setTimeout(()=>{p.el.textContent=p.txt;escreve(k+1)},350);
+    else{p.cur.classList.add("pisca");setTimeout(()=>{p.el.textContent=p.txt},3200)}};
+  setTimeout(tecla,k?0:400)};
+escreve(0);
 }
 { // guia de oração: [título, explicação, exemplo do que dizer, passagens]
 const P=[
